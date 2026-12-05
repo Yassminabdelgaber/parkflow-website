@@ -584,48 +584,61 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="mini-grid">
-          {t.features.mini.map((f, i) => {
-            const isFlipped = !!flippedCards[i];
-            return (
-              <button
-                type="button"
-                key={f.title}
-                className={isFlipped ? "mini-card is-flipped" : "mini-card"}
-                onClick={() => toggleMiniCard(i)}
-                aria-pressed={isFlipped}
-                data-reveal=""
-                data-reveal-delay={i * 75}
-                style={{ "--reveal-delay": `${i * 75}ms` }}
-              >
-                <span className="mini-card-inner">
-                  <span className="mini-face mini-front">
-                    <span className="mini-front-top">
-                      <span className="mini-icon">
-                        <MiniFeatureIcon index={i} />
-                      </span>
-                      <span className="mini-arrow" aria-hidden="true">
-                        <FlipArrowIcon />
-                      </span>
-                    </span>
-                    <span className="mini-title">{f.title}</span>
-                  </span>
+<div className="mini-grid">
+  {t.features.mini.map((f, i) => {
+    const isFlipped = !!flippedCards[i];
 
-                  <span className="mini-face mini-back">
-                    <span className="mini-back-top">
-                      <span className="mini-back-title">{f.title}</span>
-                      <span className="mini-arrow is-back" aria-hidden="true">
-                        <FlipArrowIcon />
-                      </span>
-                    </span>
-                    <span className="mini-desc">{f.text}</span>
-                  </span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
+    const images = [
+      "/images/available-spots.jpg",
+      "/images/qr-entry.jpg",
+      "/images/online-payment.jpg",
+      "/images/team-accounts.jpg",
+      "/images/notifications.jpg",
+      "/images/dashboard-reports.jpg",
+    ];
+
+    return (
+      <button
+        type="button"
+        key={f.title}
+        className={`mini-card ${isFlipped ? "is-flipped" : ""}`}
+        onClick={() => {
+          if (window.matchMedia("(hover: none)").matches) {
+            toggleMiniCard(i);
+          }
+        }}
+        aria-pressed={isFlipped}
+        data-reveal=""
+        data-reveal-delay={i * 75}
+        style={{
+          "--reveal-delay": `${i * 75}ms`,
+          "--card-image": `url("${images[i]}")`,
+        }}
+      >
+        <span className="mini-card-image" aria-hidden="true" />
+
+        <span className="mini-card-overlay" />
+
+        <span className="mini-card-content">
+          <span className="mini-front-top">
+            <span className="mini-icon">
+              <MiniFeatureIcon index={i} />
+            </span>
+
+            <span className="mini-arrow">
+              <FlipArrowIcon />
+            </span>
+          </span>
+
+          <span className="mini-card-details">
+            <span className="mini-title">{f.title}</span>
+            <span className="mini-desc">{f.text}</span>
+          </span>
+        </span>
+      </button>
+    );
+  })}
+</div>
 
       {/* Growth (light) */}
       <div className="growth-marquee" dir="ltr">
