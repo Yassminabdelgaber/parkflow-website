@@ -1,0 +1,168 @@
+/* ==========================================================================
+   PARKY — Foundational Glassmorphism, Spotlight & Motion Primitives
+   Phase 1 Foundation: Reusable utilities (non-intrusive to legacy sections)
+   ========================================================================== */
+
+/* ---- Glassmorphism Surface Utilities ---- */
+.ng-glass {
+  background: var(--ng-glass-card);
+  border: 1px solid var(--ng-glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--ng-glass-specular),
+    var(--ng-shadow-md);
+  -webkit-backdrop-filter: blur(var(--ng-blur));
+  backdrop-filter: blur(var(--ng-blur));
+}
+
+.ng-glass-strong {
+  background: var(--ng-glass-bg-strong);
+  border: 1px solid var(--ng-border-subtle);
+  box-shadow:
+    inset 0 1px 0 var(--ng-glass-specular),
+    var(--ng-shadow-lg);
+  -webkit-backdrop-filter: blur(var(--ng-blur-heavy));
+  backdrop-filter: blur(var(--ng-blur-heavy));
+}
+
+.ng-glass-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(18, 61, 80, 0.55);
+  border: 1px solid var(--ng-border-teal);
+  color: var(--ng-neon-teal);
+  border-radius: var(--ng-radius-pill);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ng-glass,
+  .ng-glass-strong {
+    background: var(--ng-surface);
+  }
+}
+
+/* ---- Interactive Mouse-Follow Spotlight ---- */
+.ng-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.ng-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(32, 214, 194, 0.14),
+    rgba(242, 200, 121, 0.06) 45%,
+    transparent 72%
+  );
+  transition: opacity var(--ng-dur-base) var(--ng-ease-smooth);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ng-spotlight:hover::after {
+    opacity: 1;
+  }
+}
+
+/* ---- Ambient Lighting Orbs ---- */
+.ng-ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(56px);
+  opacity: 0.45;
+  animation: ngAmbientDrift 14s ease-in-out infinite alternate;
+}
+
+.ng-ambient-orb.is-teal {
+  background: rgba(32, 214, 194, 0.24);
+}
+
+.ng-ambient-orb.is-gold {
+  background: rgba(242, 200, 121, 0.18);
+  animation-delay: -6s;
+}
+
+/* ---- Scroll Parallax Layer Helper ---- */
+.ng-parallax-layer {
+  transform: translate3d(0, var(--parallax-y, 0px), 0);
+  will-change: transform;
+}
+
+/* ---- Coordinated Motion Keyframes ---- */
+@keyframes ngSpringRise {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.94);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.012);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ngAmbientDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(18px, -14px, 0) scale(1.08);
+  }
+}
+
+@keyframes ngPulseBeacon {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.55;
+  }
+}
+
+@keyframes ngScanSweep {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(100%);
+    opacity: 1;
+  }
+}
+
+@keyframes ngRouteFlow {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---- Accessibility & Reduced Motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .ng-ambient-orb,
+  .ng-parallax-layer {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .ng-spotlight::after {
+    display: none;
+  }
+}

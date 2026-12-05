@@ -1,0 +1,449 @@
+/* ==========================================================================
+   PARKY — Phase 2: Night Garage Visual Identity
+   Scoped strictly to: Navbar, About (#about), and Hero (#home - Option B)
+   Preserves all layouts, dimensions, copy, images, flip interactions, and animations.
+   ========================================================================== */
+
+/* ============ 1. NAVBAR ============ */
+.navbar {
+  background: var(--ng-glass-bg-strong);
+  border-bottom: 1px solid var(--ng-glass-border);
+  color: var(--ng-white);
+  box-shadow: 0 10px 30px rgba(4, 8, 18, 0.42);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .navbar {
+    background: var(--ng-deep-navy);
+  }
+}
+
+.navbar .logo {
+  --logo-ink: var(--ng-white);
+  --logo-fill: rgba(18, 61, 80, 0.45);
+}
+
+.navbar .logo-mark .box {
+  stroke: rgba(244, 247, 252, 0.85);
+}
+
+.navbar .logo-mark .arc {
+  stroke: var(--ng-neon-teal);
+}
+
+.navbar .logo-mark .p {
+  fill: var(--ng-white);
+}
+
+.navbar .nav-links a {
+  color: var(--ng-muted);
+}
+
+.navbar .nav-links a:hover,
+.navbar .nav-links a.active {
+  color: var(--ng-white);
+}
+
+.navbar .nav-links a.active::after {
+  background: linear-gradient(90deg, var(--ng-neon-teal), var(--ng-gold));
+  box-shadow: 0 0 10px rgba(32, 214, 194, 0.55);
+}
+
+.navbar .outline-btn,
+.navbar .lang-btn,
+.navbar .menu-btn {
+  background: rgba(22, 36, 63, 0.72);
+  border-color: rgba(155, 174, 197, 0.24);
+  color: var(--ng-white);
+}
+
+.navbar .outline-btn:hover,
+.navbar .lang-btn:hover,
+.navbar .menu-btn:hover {
+  background: rgba(18, 61, 80, 0.65);
+  border-color: var(--ng-border-teal);
+  color: var(--ng-neon-teal);
+}
+
+.navbar .nav-button {
+  background: var(--ng-grad-cta-teal);
+  color: var(--ng-deep-navy);
+  box-shadow: 0 6px 20px rgba(32, 214, 194, 0.28);
+}
+
+.navbar .nav-button:hover {
+  background: linear-gradient(135deg, #42efe0 0%, var(--ng-neon-teal) 100%);
+  box-shadow: 0 8px 24px rgba(32, 214, 194, 0.44);
+}
+
+.navbar a:focus-visible,
+.navbar button:focus-visible {
+  outline: 2px solid var(--ng-neon-teal);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .navbar .nav-panel .nav-links a,
+  .navbar .nav-panel .nav-links a.active {
+    border-bottom-color: rgba(155, 174, 197, 0.14);
+  }
+
+  .navbar .nav-panel .nav-links a.active {
+    color: var(--ng-neon-teal);
+  }
+}
+
+/* ============ 2. ABOUT SECTION (#about) ============ */
+#about.how-section {
+  position: relative;
+  background: var(--ng-grad-canvas);
+  color: var(--ng-white);
+}
+
+#about.how-section .section-heading h2 {
+  color: var(--ng-white);
+}
+
+#about.how-section .section-heading p,
+#about.how-section .how-note {
+  color: var(--ng-muted);
+}
+
+#about.how-section .scene {
+  border: 1px solid rgba(244, 247, 252, 0.14);
+  box-shadow:
+    0 24px 54px rgba(4, 8, 18, 0.55),
+    0 0 0 1px rgba(32, 214, 194, 0.1);
+  background:
+    url("/garage-gate.jpg") center / cover no-repeat,
+    linear-gradient(180deg, #101b32 0%, #123d50 60%, #0a1224 100%);
+}
+
+/* Preserve 3D flip structure on .step-card while upgrading to Night Garage glassmorphism */
+#about .steps-grid .step-card:focus-visible {
+  outline: 2px solid var(--ng-neon-teal);
+  outline-offset: 4px;
+}
+
+#about .steps-grid .step-card:hover {
+  border-color: transparent;
+  box-shadow: 0 20px 44px rgba(4, 8, 18, 0.52);
+}
+
+#about .steps-grid .step-face {
+  border-color: rgba(244, 247, 252, 0.13);
+}
+
+#about .steps-grid .step-front {
+  background: var(--ng-glass-card);
+  box-shadow:
+    inset 0 1px 0 var(--ng-glass-specular),
+    0 16px 34px rgba(4, 8, 18, 0.45);
+  -webkit-backdrop-filter: blur(var(--ng-blur));
+  backdrop-filter: blur(var(--ng-blur));
+}
+
+#about .steps-grid .step-front .step-ui {
+  background:
+    radial-gradient(
+      circle at 50% 24%,
+      rgba(32, 214, 194, 0.12),
+      transparent 66%
+    ),
+    linear-gradient(
+      160deg,
+      rgba(16, 27, 50, 0.88) 0%,
+      rgba(10, 18, 36, 0.94) 100%
+    );
+}
+
+#about .steps-grid .step-card:hover .step-ui {
+  background:
+    radial-gradient(
+      circle at 50% 24%,
+      rgba(32, 214, 194, 0.18),
+      transparent 66%
+    ),
+    linear-gradient(
+      160deg,
+      rgba(18, 61, 80, 0.72) 0%,
+      rgba(10, 18, 36, 0.96) 100%
+    );
+  box-shadow: inset 0 0 0 1px rgba(32, 214, 194, 0.22);
+}
+
+/* Micro-UI 1: Connected Network */
+#about .net-node {
+  background: rgba(22, 36, 63, 0.92);
+  border-color: rgba(155, 174, 197, 0.26);
+  color: var(--ng-white);
+}
+
+#about .net-node.is-hub {
+  background: linear-gradient(135deg, var(--ng-neon-teal) 0%, var(--ng-deep-teal) 100%);
+  border-color: transparent;
+  color: var(--ng-deep-navy);
+  box-shadow: 0 0 20px rgba(32, 214, 194, 0.36);
+}
+
+#about .net-hub-ring {
+  border-color: rgba(32, 214, 194, 0.45);
+}
+
+#about .step-card:hover .net-node.is-driver,
+#about .step-card:hover .net-node.is-pin {
+  border-color: var(--ng-border-teal);
+  color: var(--ng-neon-teal);
+}
+
+#about .net-link {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(32, 214, 194, 0.45) 0 4px,
+    transparent 4px 8px
+  );
+}
+
+#about .net-pulse {
+  background: var(--ng-neon-teal);
+  box-shadow: 0 0 8px rgba(32, 214, 194, 0.65);
+}
+
+/* Micro-UI 2: QR Scan Frame */
+#about .qr-mini-box {
+  background: rgba(22, 36, 63, 0.94);
+  border: 1px solid rgba(155, 174, 197, 0.22);
+  color: var(--ng-white);
+  box-shadow: 0 8px 22px rgba(4, 8, 18, 0.46);
+}
+
+#about .qr-corner {
+  border-color: var(--ng-gold);
+}
+
+#about .qr-scan-beam {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--ng-neon-teal),
+    var(--ng-gold),
+    transparent
+  );
+  box-shadow: 0 0 10px rgba(32, 214, 194, 0.78);
+}
+
+#about .qr-ready-dot {
+  background: var(--ng-neon-teal);
+  box-shadow: 0 0 0 4px rgba(32, 214, 194, 0.2);
+}
+
+/* Micro-UI 3: Live Occupancy Bars */
+#about .bars-mini-wrap {
+  background: rgba(22, 36, 63, 0.94);
+  border-color: rgba(155, 174, 197, 0.22);
+  box-shadow: 0 8px 22px rgba(4, 8, 18, 0.46);
+}
+
+#about .bars-live-dot {
+  background: var(--ng-neon-teal);
+  box-shadow: 0 0 0 4px rgba(32, 214, 194, 0.2);
+}
+
+#about .bars-mini-chart .bar.b1 {
+  background: rgba(155, 174, 197, 0.7);
+}
+
+#about .bars-mini-chart .bar.b2 {
+  background: var(--ng-neon-teal);
+}
+
+#about .bars-mini-chart .bar.b3 {
+  background: var(--ng-gold);
+}
+
+#about .bars-mini-chart .bar.b4 {
+  background: var(--ng-white);
+}
+
+#about .bars-mini-dots i {
+  background: rgba(155, 174, 197, 0.22);
+}
+
+#about .bars-mini-dots i.on {
+  background: var(--ng-neon-teal);
+}
+
+#about .step-card:hover .bars-mini-dots i:last-child {
+  background: var(--ng-gold);
+}
+
+/* Back Face */
+#about .steps-grid .step-back {
+  background: linear-gradient(
+    155deg,
+    rgba(22, 36, 63, 0.95) 0%,
+    rgba(16, 27, 50, 0.96) 62%,
+    rgba(18, 61, 80, 0.88) 100%
+  );
+  border-color: var(--ng-border-teal);
+  box-shadow:
+    inset 0 1px 0 var(--ng-glass-specular),
+    0 18px 40px rgba(4, 8, 18, 0.55),
+    0 0 22px rgba(32, 214, 194, 0.14);
+}
+
+#about .steps-grid .step-back-title {
+  color: var(--ng-gold);
+}
+
+#about .steps-grid .step-back-text {
+  color: var(--ng-white);
+}
+
+/* ============ 3. HERO SECTION (#home — Option B: Color & Glow Only) ============ */
+#home.hero {
+  background:
+    radial-gradient(
+      circle at 16% 22%,
+      rgba(32, 214, 194, 0.18),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 84% 76%,
+      rgba(242, 200, 121, 0.12),
+      transparent 44%
+    ),
+    linear-gradient(135deg, #0a1224 0%, #101b32 54%, #123d50 100%);
+  color: var(--ng-white);
+}
+
+#home .hero-bar {
+  background: linear-gradient(90deg, var(--ng-neon-teal), var(--ng-gold));
+  box-shadow: 0 0 14px rgba(32, 214, 194, 0.45);
+}
+
+#home .hero-label {
+  background: rgba(18, 61, 80, 0.72);
+  border: 1px solid var(--ng-border-teal);
+  color: var(--ng-gold);
+}
+
+#home.hero h1 {
+  color: var(--ng-white);
+}
+
+#home .hero-content > p {
+  color: var(--ng-muted);
+}
+
+@keyframes ngHeroPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(32, 214, 194, 0.52);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(32, 214, 194, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(32, 214, 194, 0);
+  }
+}
+
+#home .primary-btn {
+  background: var(--ng-grad-cta-teal);
+  color: var(--ng-deep-navy);
+  animation-name: ngHeroPulse;
+}
+
+#home .primary-btn:hover {
+  background: linear-gradient(135deg, #42efe0 0%, var(--ng-neon-teal) 100%);
+}
+
+#home .secondary-btn {
+  background: rgba(16, 27, 50, 0.45);
+  border-color: rgba(244, 247, 252, 0.28);
+  color: var(--ng-white);
+}
+
+#home .secondary-btn:hover {
+  border-color: var(--ng-neon-teal);
+  color: var(--ng-neon-teal);
+  background: rgba(18, 61, 80, 0.48);
+  box-shadow: 0 0 18px rgba(32, 214, 194, 0.22);
+}
+
+#home .hero-visual {
+  border: 1px solid rgba(244, 247, 252, 0.14);
+  box-shadow:
+    0 26px 56px rgba(4, 8, 18, 0.6),
+    0 0 36px rgba(32, 214, 194, 0.12);
+  background:
+    url("/hero-garage.jpg") center bottom / cover no-repeat,
+    linear-gradient(180deg, #0a1224 0%, #101b32 45%, #123d50 100%);
+}
+
+#home .dash-card {
+  background: rgba(16, 27, 50, 0.84);
+  border: 1px solid rgba(244, 247, 252, 0.16);
+  color: var(--ng-white);
+  box-shadow:
+    inset 0 1px 0 var(--ng-glass-specular),
+    0 16px 38px rgba(4, 8, 18, 0.56);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+#home .dash-head h3 {
+  color: var(--ng-white);
+}
+
+#home .live-status {
+  color: var(--ng-neon-teal);
+  background: var(--ng-status-available-bg);
+  border: 1px solid rgba(32, 214, 194, 0.32);
+}
+
+#home .live-status::before {
+  background: var(--ng-neon-teal);
+  box-shadow: 0 0 8px rgba(32, 214, 194, 0.8);
+}
+
+#home .dash-stats > div {
+  background: rgba(10, 18, 36, 0.72);
+  border: 1px solid rgba(155, 174, 197, 0.14);
+}
+
+#home .dash-stats strong {
+  color: var(--ng-gold);
+}
+
+#home .dash-stats small {
+  color: var(--ng-muted);
+}
+
+#home .dash-spots i {
+  background: rgba(32, 214, 194, 0.28);
+  border: 1px solid rgba(32, 214, 194, 0.44);
+}
+
+#home .dash-spots i.busy {
+  background: rgba(242, 200, 121, 0.28);
+  border-color: rgba(242, 200, 121, 0.52);
+}
+
+#home .dash-note {
+  background: rgba(16, 27, 50, 0.84);
+  border: 1px solid rgba(244, 247, 252, 0.14);
+  color: var(--ng-white);
+  box-shadow: 0 12px 28px rgba(4, 8, 18, 0.46);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #home .dash-card,
+  #home .dash-note {
+    background: var(--ng-surface);
+  }
+}
