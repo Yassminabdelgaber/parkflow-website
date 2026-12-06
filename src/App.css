@@ -4021,6 +4021,305 @@ body,
 
 
 
+/* =========================================
+   MINI FEATURE CARDS - BURGUNDY FINAL FIX
+   Must be placed at the VERY END of App.css
+========================================= */
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  isolation: isolate;
+}
+
+.mini-grid .mini-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent !important;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  perspective: 1200px;
+  border-radius: 18px;
+  opacity: 0;
+  animation: miniReveal 0.8s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.mini-grid .mini-card-inner {
+  display: grid;
+  width: 100%;
+  min-height: 148px;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(.2,.8,.2,1);
+}
+
+.mini-grid .mini-card.is-flipped .mini-card-inner {
+  transform: rotateY(180deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mini-grid .mini-card:hover .mini-card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.mini-grid .mini-face {
+  grid-area: 1 / 1;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  background:
+    radial-gradient(
+      circle at 90% 8%,
+      rgba(224, 139, 130, 0.18),
+      transparent 42%
+    ),
+    linear-gradient(
+      145deg,
+      #5e1432 0%,
+      #3a0b1d 58%,
+      #260816 100%
+    ) !important;
+
+  border: 1px solid rgba(224, 139, 130, 0.25);
+  border-radius: 18px;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(58, 11, 29, 0.12);
+
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.mini-grid .mini-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 85% 10%,
+    rgba(224, 139, 130, 0.2),
+    transparent 55%
+  );
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.mini-grid .mini-face::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 60%;
+  height: 300%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.09),
+    transparent
+  );
+  transform: rotate(25deg);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mini-grid .mini-card:hover .mini-face {
+    border-color: rgba(224, 139, 130, 0.7);
+    box-shadow:
+      0 12px 35px rgba(58, 11, 29, 0.24),
+      0 0 18px rgba(224, 139, 130, 0.13),
+      inset 0 0 20px rgba(224, 139, 130, 0.04);
+  }
+
+  .mini-grid .mini-card:hover .mini-face::before {
+    opacity: 1;
+  }
+
+  .mini-grid .mini-card:hover .mini-face::after {
+    animation: miniLightSweep 0.9s ease forwards;
+  }
+}
+
+.mini-grid .mini-front {
+  transform: rotateY(0deg);
+}
+
+.mini-grid .mini-back {
+  transform: rotateY(180deg);
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.mini-grid .mini-front-top,
+.mini-grid .mini-back-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mini-grid .mini-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  background: rgba(224, 139, 130, 0.14);
+  border: 1px solid rgba(224, 139, 130, 0.35);
+  color: #f0a69b;
+  border-radius: 12px;
+
+  box-shadow: 0 0 15px rgba(224, 139, 130, 0.09);
+  animation: miniIconFloat 3s ease-in-out infinite;
+  transition: all 0.35s ease;
+}
+
+.mini-grid .mini-icon svg {
+  width: 19px;
+  height: 19px;
+  transition: transform 0.4s ease;
+}
+
+.mini-grid .mini-arrow {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+
+  border: 1px solid rgba(224, 139, 130, 0.35);
+  background: rgba(224, 139, 130, 0.1);
+  color: #f0a69b;
+
+  transition: all 0.35s ease;
+}
+
+.mini-grid .mini-arrow-svg {
+  width: 14px;
+  height: 14px;
+}
+
+[dir="rtl"] .mini-grid .mini-arrow:not(.is-back) .mini-arrow-svg,
+[dir="ltr"] .mini-grid .mini-arrow.is-back .mini-arrow-svg {
+  transform: scaleX(-1);
+}
+
+.mini-grid .mini-title {
+  position: relative;
+  z-index: 1;
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.7;
+  color: #fff !important;
+}
+
+.mini-grid .mini-back-title {
+  position: relative;
+  z-index: 1;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #f0a69b !important;
+}
+
+.mini-grid .mini-desc {
+  position: relative;
+  z-index: 1;
+  display: block;
+  font-size: 11px;
+  line-height: 1.95;
+  color: #f0dce0 !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mini-grid .mini-card:hover .mini-icon {
+    background: rgba(224, 139, 130, 0.23);
+    box-shadow: 0 0 22px rgba(224, 139, 130, 0.2);
+  }
+
+  .mini-grid .mini-card:hover .mini-icon svg {
+    transform: scale(1.15) rotate(-5deg);
+  }
+
+  .mini-grid .mini-card:hover .mini-arrow {
+    background: #e08b82;
+    color: #3a0b1d;
+    border-color: #e08b82;
+    transform: scale(1.08);
+  }
+}
+
+@media (max-width: 900px) {
+  .mini-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .mini-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .mini-grid .mini-card-inner {
+    min-height: 155px;
+  }
+}
+
+.mini-grid .mini-card:focus-visible {
+  outline: 2px solid #e08b82;
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mini-grid .mini-card,
+  .mini-grid .mini-icon {
+    animation: none;
+    opacity: 1;
+  }
+
+  .mini-grid .mini-card-inner,
+  .mini-grid .mini-face,
+  .mini-grid .mini-icon,
+  .mini-grid .mini-arrow {
+    transition-duration: 0.01ms;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
