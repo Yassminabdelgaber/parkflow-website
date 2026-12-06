@@ -640,6 +640,7 @@ export default function Home() {
   })}
 </div>
 
+
       {/* Growth (light) */}
       <div className="growth-marquee" dir="ltr">
   <div className="growth-marquee-track">
