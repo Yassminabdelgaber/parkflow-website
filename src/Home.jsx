@@ -639,6 +639,7 @@ export default function Home() {
     );
   })}
 </div>
+        </section> {/* End Features Dark */}
 
 
       {/* Growth (light) */}
