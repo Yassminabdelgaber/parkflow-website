@@ -1155,216 +1155,158 @@ a {
 }
 
 /* كروت المميزات الستة */
-
-/* =====================================
-   MINI CARDS - BLUR REVEAL
-===================================== */
-
+/* كروت المميزات الستة */
 .mini-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
 }
 
 .mini-card {
-  position: relative;
-  isolation: isolate;
   display: block;
   width: 100%;
-  min-height: 210px;
   padding: 0;
-  overflow: hidden;
-  border: 1px solid rgba(235, 198, 207, .18);
-  border-radius: 18px;
-  background: var(--navy-2);
-  color: white;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
   text-align: start;
   cursor: pointer;
-  font: inherit;
-  transition: transform .4s ease, box-shadow .4s ease;
-}
-
-.mini-card-image {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background-image: var(--card-image);
-  background-size: cover;
-  background-position: center;
-  filter: blur(7px);
-  transform: scale(1.12);
-  transition:
-    filter .7s ease,
-    transform .8s cubic-bezier(.2,.8,.2,1);
-}
-
-.mini-card-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    180deg,
-    rgba(20, 5, 15, .35) 0%,
-    rgba(35, 7, 22, .65) 55%,
-    rgba(25, 5, 15, .96) 100%
-  );
-  transition: background .5s ease;
-}
-
-.mini-card-content {
-  min-height: 210px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
-}
-
-.mini-front-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.mini-icon {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--cta-light), var(--cta));
-  color: var(--navy);
-}
-
-.mini-icon svg {
-  width: 21px;
-  height: 21px;
-}
-
-.mini-arrow {
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,.3);
-  background: rgba(255,255,255,.1);
-  color: white;
-  transition: transform .4s ease;
-}
-
-.mini-arrow-svg {
-  width: 15px;
-  height: 15px;
-}
-
-.mini-card-details {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.mini-title {
-  display: block;
-  font-size: 15px;
-  font-weight: 800;
-  color: white;
-  line-height: 1.6;
-  transition: transform .4s ease;
-}
-
-.mini-desc {
-  display: block;
-  max-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transform: translateY(14px);
-  font-size: 12px;
-  line-height: 1.9;
-  color: #f3e8ed;
-  transition:
-    max-height .6s ease,
-    opacity .45s ease,
-    transform .5s ease;
-}
-
-/* Desktop Hover */
-
-@media (hover: hover) and (pointer: fine) {
-  .mini-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 20px 40px rgba(0,0,0,.35);
-    border-color: var(--cta-light);
-  }
-
-  .mini-card:hover .mini-card-image {
-    filter: blur(0);
-    transform: scale(1.04);
-  }
-
-  .mini-card:hover .mini-desc {
-    max-height: 100px;
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .mini-card:hover .mini-arrow {
-    transform: rotate(-45deg);
-    background: var(--cta);
-    color: var(--navy);
-  }
-}
-
-/* Mobile Click */
-
-.mini-card.is-flipped .mini-card-image {
-  filter: blur(0);
-  transform: scale(1.04);
-}
-
-.mini-card.is-flipped .mini-desc {
-  max-height: 120px;
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.mini-card.is-flipped .mini-arrow {
-  transform: rotate(-45deg);
+  perspective: 1000px;
+  border-radius: 16px;
 }
 
 .mini-card:focus-visible {
   outline: 2px solid var(--cta-light);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 
-/* Responsive */
+.mini-card-inner {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-height: 148px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
-@media (max-width: 850px) {
-  .mini-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.mini-card.is-flipped .mini-card-inner {
+  transform: rotateY(180deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mini-card:hover .mini-card-inner {
+    transform: rotateY(180deg);
   }
 }
 
-@media (max-width: 520px) {
-  .mini-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .mini-card,
-  .mini-card-content {
-    min-height: 190px;
-  }
+.mini-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--navy-2);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mini-card,
-  .mini-card * {
-    transition-duration: .01ms !important;
-  }
+.mini-card:hover .mini-face,
+.mini-card.is-flipped .mini-face {
+  border-color: rgba(235, 198, 207, 0.28);
+  box-shadow: 0 14px 30px rgba(24, 6, 14, 0.26);
 }
 
+.mini-front {
+  transform: rotateY(0deg);
+}
 
+.mini-back {
+  transform: rotateY(180deg);
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.mini-front-top,
+.mini-back-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mini-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--cta-light), var(--cta));
+  color: var(--navy);
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.mini-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mini-arrow {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(235, 198, 207, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--cta-light);
+  flex-shrink: 0;
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.mini-arrow-svg {
+  width: 14px;
+  height: 14px;
+}
+
+[dir="rtl"] .mini-arrow:not(.is-back) .mini-arrow-svg,
+[dir="ltr"] .mini-arrow.is-back .mini-arrow-svg {
+  transform: scaleX(-1);
+}
+
+.mini-card:hover .mini-arrow {
+  background: rgba(235, 198, 207, 0.16);
+}
+
+.mini-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #fff;
+}
+
+.mini-back-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cta-light);
+  line-height: 1.4;
+}
+
+.mini-desc {
+  display: block;
+  font-size: 11px;
+  line-height: 1.85;
+  color: #d9cdd6;
+}
 /* ============ GROWTH (LIGHT) ============ */
 .growth-section {
   background: #fff;
