@@ -3782,3 +3782,216 @@ body,
     -webkit-mask-image: none;
   }
 }
+
+
+
+
+
+
+
+
+/* ===== MINI CARDS - BLUR REVEAL ===== */
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.mini-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  min-height: 210px;
+  padding: 0;
+  border: 1px solid rgba(235, 198, 207, .2);
+  border-radius: 18px;
+  background: var(--navy-2, #17152b);
+  color: white;
+  text-align: start;
+  cursor: pointer;
+  font: inherit;
+  transition: transform .45s ease, box-shadow .45s ease;
+}
+
+/* Background image */
+.mini-card-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--card-image);
+  background-size: cover;
+  background-position: center;
+  filter: blur(7px);
+  transform: scale(1.12);
+  transition: filter .7s ease, transform .8s ease;
+}
+
+/* Dark overlay */
+.mini-card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 5, 15, .35),
+    rgba(35, 7, 22, .68) 55%,
+    rgba(25, 5, 15, .96)
+  );
+  transition: opacity .5s ease;
+}
+
+/* Content */
+.mini-card-content {
+  position: relative;
+  z-index: 2;
+  min-height: 210px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.mini-front-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mini-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    var(--cta-light, #ebc6cf),
+    var(--cta, #a45d78)
+  );
+  color: var(--navy, #17152b);
+}
+
+.mini-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.mini-arrow {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.3);
+  background: rgba(255,255,255,.1);
+  color: white;
+  transition: transform .4s ease;
+}
+
+.mini-arrow-svg {
+  width: 15px;
+  height: 15px;
+}
+
+.mini-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mini-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.6;
+  color: white;
+}
+
+.mini-desc {
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(14px);
+  font-size: 12px;
+  line-height: 1.9;
+  color: #f3e8ed;
+  transition:
+    max-height .6s ease,
+    opacity .45s ease,
+    transform .5s ease;
+}
+
+/* Desktop hover */
+@media (hover: hover) and (pointer: fine) {
+  .mini-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 20px 40px rgba(0,0,0,.3);
+    border-color: var(--cta-light, #ebc6cf);
+  }
+
+  .mini-card:hover .mini-card-image {
+    filter: blur(0);
+    transform: scale(1.04);
+  }
+
+  .mini-card:hover .mini-desc {
+    max-height: 120px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .mini-card:hover .mini-arrow {
+    transform: rotate(-45deg);
+  }
+}
+
+/* Mobile tap */
+.mini-card.is-flipped .mini-card-image {
+  filter: blur(0);
+  transform: scale(1.04);
+}
+
+.mini-card.is-flipped .mini-desc {
+  max-height: 120px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mini-card.is-flipped .mini-arrow {
+  transform: rotate(-45deg);
+}
+
+.mini-card:focus-visible {
+  outline: 2px solid var(--cta-light, #ebc6cf);
+  outline-offset: 4px;
+}
+
+@media (max-width: 850px) {
+  .mini-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .mini-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mini-card,
+  .mini-card-content {
+    min-height: 190px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mini-card,
+  .mini-card * {
+    transition-duration: .01ms !important;
+  }
+}
+
