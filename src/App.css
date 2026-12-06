@@ -1154,13 +1154,17 @@ a {
   margin-top: 4px;
 }
 
-/* كروت المميزات الستة */
+/* =========================================
+   MINI FEATURE CARDS - NEON GLASS REVEAL
+========================================= */
+
 .mini-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
+  gap: 18px;
 }
 
+/* Main Card */
 .mini-card {
   display: block;
   width: 100%;
@@ -1171,24 +1175,53 @@ a {
   font: inherit;
   text-align: start;
   cursor: pointer;
-  perspective: 1000px;
-  border-radius: 16px;
+  perspective: 1200px;
+  border-radius: 18px;
+
+  opacity: 0;
+  animation: miniReveal 0.8s cubic-bezier(.2,.8,.2,1) forwards;
 }
 
+/* Staggered Entrance */
+.mini-card:nth-child(1) { animation-delay: 0.08s; }
+.mini-card:nth-child(2) { animation-delay: 0.18s; }
+.mini-card:nth-child(3) { animation-delay: 0.28s; }
+.mini-card:nth-child(4) { animation-delay: 0.38s; }
+.mini-card:nth-child(5) { animation-delay: 0.48s; }
+.mini-card:nth-child(6) { animation-delay: 0.58s; }
+
+@keyframes miniReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.96);
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Keyboard Focus */
 .mini-card:focus-visible {
-  outline: 2px solid var(--cta-light);
-  outline-offset: 3px;
+  outline: 2px solid #2dd4bf;
+  outline-offset: 5px;
 }
 
+/* 3D Inner */
 .mini-card-inner {
   display: grid;
   width: 100%;
   height: 100%;
   min-height: 148px;
+
   transform-style: preserve-3d;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.75s cubic-bezier(.2,.8,.2,1);
 }
 
+/* Flip */
 .mini-card.is-flipped .mini-card-inner {
   transform: rotateY(180deg);
 }
@@ -1199,76 +1232,192 @@ a {
   }
 }
 
+/* Card Faces */
 .mini-face {
   grid-area: 1 / 1;
+  position: relative;
+  overflow: hidden;
+
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  background: var(--navy-2);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 16px;
-  padding: 18px;
+
+  background: linear-gradient(
+    145deg,
+    #172944 0%,
+    #0d192e 55%,
+    #101e35 100%
+  );
+
+  border: 1px solid rgba(104, 160, 200, 0.2);
+  border-radius: 18px;
+
+  padding: 20px;
+
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
+
   transition:
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    background 0.4s ease;
 }
 
-.mini-card:hover .mini-face,
-.mini-card.is-flipped .mini-face {
-  border-color: rgba(235, 198, 207, 0.28);
-  box-shadow: 0 14px 30px rgba(24, 6, 14, 0.26);
+/* Ambient Glow */
+.mini-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    circle at 85% 10%,
+    rgba(45, 212, 191, 0.16),
+    transparent 55%
+  );
+
+  opacity: 0.45;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
 }
 
+/* Light Sweep */
+.mini-face::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -100%;
+
+  width: 60%;
+  height: 300%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.07),
+    transparent
+  );
+
+  transform: rotate(25deg);
+  transition: none;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mini-card:hover .mini-face {
+    border-color: rgba(45, 212, 191, 0.55);
+
+    box-shadow:
+      0 12px 35px rgba(0, 0, 0, 0.22),
+      0 0 18px rgba(45, 212, 191, 0.12),
+      inset 0 0 20px rgba(45, 212, 191, 0.035);
+  }
+
+  .mini-card:hover .mini-face::before {
+    opacity: 1;
+  }
+
+  .mini-card:hover .mini-face::after {
+    animation: miniLightSweep 0.9s ease forwards;
+  }
+}
+
+@keyframes miniLightSweep {
+  from {
+    left: -100%;
+  }
+
+  to {
+    left: 160%;
+  }
+}
+
+/* Front Face */
 .mini-front {
   transform: rotateY(0deg);
 }
 
+/* Back Face */
 .mini-back {
   transform: rotateY(180deg);
   justify-content: flex-start;
   gap: 10px;
 }
 
+/* Top Rows */
 .mini-front-top,
 .mini-back-top {
+  position: relative;
+  z-index: 1;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
 }
 
+/* Icons */
 .mini-icon {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
+
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, var(--cta-light), var(--cta));
-  color: var(--navy);
-  border-radius: 10px;
+
+  background: rgba(45, 212, 191, 0.12);
+  border: 1px solid rgba(45, 212, 191, 0.25);
+
+  color: #2dd4bf;
+  border-radius: 12px;
   flex-shrink: 0;
+
+  box-shadow: 0 0 15px rgba(45, 212, 191, 0.08);
+
+  animation: miniIconFloat 3s ease-in-out infinite;
+  transition: all 0.35s ease;
 }
 
 .mini-icon svg {
-  width: 18px;
-  height: 18px;
+  width: 19px;
+  height: 19px;
+  transition: transform 0.4s ease;
 }
 
+@keyframes miniIconFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.mini-card:hover .mini-icon {
+  background: rgba(45, 212, 191, 0.2);
+  box-shadow: 0 0 22px rgba(45, 212, 191, 0.2);
+}
+
+.mini-card:hover .mini-icon svg {
+  transform: scale(1.15) rotate(-5deg);
+}
+
+/* Arrow */
 .mini-arrow {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
+
   display: grid;
   place-items: center;
+
   border-radius: 50%;
-  border: 1px solid rgba(235, 198, 207, 0.22);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--cta-light);
+  border: 1px solid rgba(45, 212, 191, 0.25);
+
+  background: rgba(45, 212, 191, 0.07);
+  color: #2dd4bf;
+
   flex-shrink: 0;
-  transition:
-    transform 0.25s ease,
-    background-color 0.25s ease;
+  transition: all 0.35s ease;
 }
 
 .mini-arrow-svg {
@@ -1282,29 +1431,78 @@ a {
 }
 
 .mini-card:hover .mini-arrow {
-  background: rgba(235, 198, 207, 0.16);
+  background: #2dd4bf;
+  color: #081525;
+  border-color: #2dd4bf;
+  transform: scale(1.08);
 }
 
+/* Titles */
 .mini-title {
+  position: relative;
+  z-index: 1;
+
   display: block;
   font-size: 13px;
   font-weight: 700;
-  line-height: 1.5;
-  color: #fff;
+  line-height: 1.7;
+  color: #ffffff;
 }
 
+/* Back Title */
 .mini-back-title {
-  font-size: 12px;
+  position: relative;
+  z-index: 1;
+
+  font-size: 13px;
   font-weight: 700;
-  color: var(--cta-light);
-  line-height: 1.4;
+  color: #2dd4bf;
+  line-height: 1.6;
 }
 
+/* Description */
 .mini-desc {
+  position: relative;
+  z-index: 1;
+
   display: block;
   font-size: 11px;
-  line-height: 1.85;
-  color: #d9cdd6;
+  line-height: 1.95;
+  color: #c1cede;
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+  .mini-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .mini-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .mini-card-inner {
+    min-height: 155px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .mini-card,
+  .mini-icon {
+    animation: none;
+    opacity: 1;
+  }
+
+  .mini-card-inner,
+  .mini-face,
+  .mini-icon,
+  .mini-arrow {
+    transition-duration: 0.01ms;
+  }
 }
 
 /* ============ GROWTH SECTION - NAVY THEME ============ */
