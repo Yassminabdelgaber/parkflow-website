@@ -1306,6 +1306,7 @@ a {
   line-height: 1.85;
   color: #d9cdd6;
 }
+
 /* ============ GROWTH (LIGHT) ============ */
 .growth-section {
   background: #fff;
@@ -1392,7 +1393,7 @@ a {
   }
 }
 
-/* ============ WHY (LIGHT) ============ */
+/* ============ WHY SECTION ============ */
 .why-section {
   background: var(--bg);
   padding: 56px 11% 60px;
@@ -1413,7 +1414,7 @@ a {
 
 /* ============ 4 STEPS ============ */
 .start-section {
-  background: #fff;
+  background: #080f20;
   padding: 56px 11% 70px;
   text-align: center;
 }
@@ -1424,6 +1425,7 @@ a {
 
 .start-section .section-heading h2 {
   font-size: 24px;
+  color: #f5f7ff;
 }
 
 .start-grid {
@@ -1432,36 +1434,86 @@ a {
   gap: 12px;
 }
 
+/* Cards */
 .start-card {
-  background: var(--bg);
-  border-radius: 16px;
-  padding: 16px;
+  background: linear-gradient(
+    145deg,
+    #14233d 0%,
+    #0c172c 100%
+  );
+
+  border: 1px solid rgba(105, 151, 205, 0.22);
+  border-radius: 20px;
+  padding: 20px 16px;
   text-align: start;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  transition: all 0.3s ease;
 }
 
+/* Hover Effect */
+.start-card:hover {
+  background: linear-gradient(
+    145deg,
+    #1a304e 0%,
+    #101e35 100%
+  );
+
+  border-color: rgba(45, 212, 191, 0.45);
+  transform: translateY(-5px);
+
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+/* Step Number */
 .start-num {
   display: grid;
   place-items: center;
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: var(--navy);
-  color: var(--cta-light);
+
+  background: rgba(190, 207, 232, 0.85);
+  color: #101d35;
+
   font-size: 13px;
   font-weight: 700;
   margin-bottom: 10px;
 }
 
+/* Card Title */
 .start-card h3 {
   font-size: 13px;
   font-weight: 700;
   margin-bottom: 6px;
+  color: #ffffff;
 }
 
+/* Card Description */
 .start-card p {
   font-size: 9px;
   line-height: 1.9;
-  color: var(--muted);
+  color: #b5c2d5;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .start-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .start-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .why-section,
+  .start-section {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
 }
 
 /* ============ TECH (DARK) ============ */
