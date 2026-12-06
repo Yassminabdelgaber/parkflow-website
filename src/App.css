@@ -3781,3 +3781,39 @@ body,
 
 
 
+
+
+/* FORCE NAVY COLORS */
+.start-section {
+  background: #080f20 !important;
+}
+
+.start-section .start-card {
+  background: linear-gradient(
+    145deg,
+    #14233d,
+    #0b162b
+  ) !important;
+
+  border: 1px solid rgba(105, 151, 205, 0.25) !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+.start-section .start-card:hover {
+  background: linear-gradient(
+    145deg,
+    #1a304e,
+    #101e35
+  ) !important;
+
+  border-color: #2dd4bf !important;
+}
+
+.start-section .start-card h3 {
+  color: #ffffff !important;
+}
+
+.start-section .start-card p {
+  color: #b5c2d5 !important;
+}
+
