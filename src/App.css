@@ -4119,3 +4119,147 @@ button.lang-btn {
   color: #143030 !important;
   border-color: #AFC5B8 !important;
 }
+
+
+
+
+/* ==========================================
+   PARTNER FORM - LIGHT & CLEAR
+========================================== */
+
+/* Main section */
+#join.join-section {
+  background: #FBF9F5 !important;
+  color: #143030 !important;
+}
+
+/* Right side text */
+#join .join-text h2 {
+  color: #143030 !important;
+  opacity: 1 !important;
+}
+
+#join .join-text p {
+  color: #305F5B !important;
+  opacity: 1 !important;
+}
+
+#join .join-text small {
+  color: #417069 !important;
+  opacity: 1 !important;
+}
+
+/* Form card */
+#join .join-card {
+  background: #EEF0ED !important;
+  color: #143030 !important;
+  border: 1px solid #B0BEBE !important;
+}
+
+/* Form headings */
+#join .join-card h3,
+#join .join-card label,
+#join .join-card .field span {
+  color: #143030 !important;
+}
+
+/* Form subtitle */
+#join .join-sub {
+  color: #417069 !important;
+}
+
+/* Input fields - LIGHT */
+#join .field input,
+#join .field select,
+#join .field textarea {
+  background: #FBF9F5 !important;
+  color: #143030 !important;
+  border: 1px solid #B0BEBE !important;
+  -webkit-text-fill-color: #143030 !important;
+}
+
+/* Placeholder */
+#join .field input::placeholder,
+#join .field textarea::placeholder {
+  color: #417069 !important;
+  -webkit-text-fill-color: #417069 !important;
+  opacity: 1 !important;
+}
+
+/* Submit */
+#join .join-submit {
+  background: #AFC5B8 !important;
+  color: #143030 !important;
+}
+
+/* Footer note */
+#join .join-foot {
+  color: #417069 !important;
+}
+
+/* ==========================================
+   FAQ - FIGMA LIGHT DESIGN
+========================================== */
+
+#faq.faq-section {
+  background: #FBF9F5 !important;
+  color: #143030 !important;
+}
+
+/* FAQ heading */
+#faq h2 {
+  color: #143030 !important;
+  opacity: 1 !important;
+}
+
+/* FAQ cards */
+#faq .faq-item {
+  background: #EEF0ED !important;
+  border: 1px solid #B0BEBE !important;
+  border-radius: 12px;
+  color: #143030 !important;
+}
+
+/* Questions */
+#faq .faq-item summary {
+  color: #143030 !important;
+  opacity: 1 !important;
+}
+
+/* Plus / Minus */
+#faq .faq-item summary::after {
+  color: #417069 !important;
+}
+
+/* Answers */
+#faq .faq-item p {
+  color: #417069 !important;
+  opacity: 1 !important;
+}
+
+
+
+
+
+/* FIX BACKGROUND SHADE - PARTNER + FAQ */
+
+/* Partner section */
+#join.join-section {
+  background: #EEF0ED !important;
+}
+
+/* Partner form card */
+#join .join-card {
+  background: #FBF9F5 !important;
+}
+
+/* FAQ section */
+#faq.faq-section {
+  background: #EEF0ED !important;
+}
+
+/* FAQ cards */
+#faq .faq-item {
+  background: #FBF9F5 !important;
+}
+
