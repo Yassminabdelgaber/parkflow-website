@@ -3694,3 +3694,233 @@ button.lang-btn {
 .site-footer .footer-col h4::after {
   background: #AFC5B8;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   TEXT VISIBILITY FIX - PARKFLOW
+   TEXT COLORS ONLY
+========================================== */
+
+/* LIGHT SECTIONS */
+.growth-section,
+.growth-marquee,
+.why-section,
+.start-section,
+.join-section,
+.faq-section,
+.app-section {
+  color: #143030;
+}
+
+.growth-section .section-heading h2,
+.why-section .section-heading h2,
+.start-section .section-heading h2,
+.join-section .section-heading h2,
+.faq-section h2,
+.app-section .section-heading h2 {
+  color: #143030 !important;
+}
+
+.growth-section .section-heading p,
+.why-section .section-heading p,
+.start-section .section-heading p,
+.join-section .section-heading p,
+.app-section .section-heading p {
+  color: #417069 !important;
+}
+
+/* GROWTH CARDS */
+.growth-marquee .growth-card h3,
+.why-section .growth-card h3 {
+  color: #305F5B !important;
+}
+
+.growth-marquee .growth-card p,
+.why-section .growth-card p {
+  color: #143030 !important;
+}
+
+/* START CARDS */
+.start-card h3 {
+  color: #143030 !important;
+}
+
+.start-card p {
+  color: #417069 !important;
+}
+
+.start-card .start-num {
+  color: #EEF0ED !important;
+}
+
+/* DARK FEATURES */
+.features-dark,
+.tech-section {
+  color: #EEF0ED;
+}
+
+.features-dark .section-heading h2,
+.tech-section .section-heading h2 {
+  color: #EEF0ED !important;
+}
+
+.features-dark .section-heading p,
+.tech-section .section-heading p {
+  color: #B0BEBE !important;
+}
+
+.features-dark .mini-title {
+  color: #EEF0ED !important;
+}
+
+.features-dark .mini-desc {
+  color: #B0BEBE !important;
+}
+
+/* TECH CARDS */
+.tech-card h3 {
+  color: #AFC5B8 !important;
+}
+
+.tech-card p {
+  color: #EEF0ED !important;
+}
+
+/* JOIN TEXT */
+.join-text h2 {
+  color: #143030 !important;
+}
+
+.join-text p,
+.join-text small,
+.join-foot {
+  color: #417069 !important;
+}
+
+/* JOIN FORM */
+.join-card {
+  color: #143030;
+}
+
+.join-card h3,
+.join-card label,
+.join-card .field span {
+  color: #143030 !important;
+}
+
+.join-card input,
+.join-card select,
+.join-card textarea {
+  color: #143030 !important;
+  background: #FBF9F5;
+}
+
+.join-card input::placeholder,
+.join-card textarea::placeholder {
+  color: #417069 !important;
+  opacity: 1;
+}
+
+/* FAQ */
+.faq-section h2 {
+  color: #143030 !important;
+}
+
+.faq-item summary {
+  color: #143030 !important;
+}
+
+.faq-item summary::after {
+  color: #417069 !important;
+}
+
+.faq-item p {
+  color: #417069 !important;
+}
+
+/* DOWNLOAD APP */
+.app-info h3 {
+  color: #143030 !important;
+}
+
+.app-info > p,
+.app-checks li,
+.app-note {
+  color: #417069 !important;
+}
+
+.app-card .app-tick {
+  color: #305F5B !important;
+}
+
+.qr-card h3,
+.qr-card p,
+.qr-card small {
+  color: #143030 !important;
+}
+
+/* GUARD FORM */
+.page-head h2 {
+  color: #EEF0ED !important;
+}
+
+.page-head .crumbs {
+  color: #B0BEBE !important;
+}
+
+.page-head .head-pill {
+  color: #143030 !important;
+}
+
+/* FOOTER */
+.site-footer {
+  background: #143030;
+  color: #EEF0ED;
+}
+
+.site-footer h3,
+.site-footer h4 {
+  color: #EEF0ED !important;
+}
+
+.site-footer p,
+.site-footer a,
+.site-footer li {
+  color: #B0BEBE !important;
+}
+
+.site-footer .footer-cta {
+  background: #305F5B;
+}
+
+.site-footer .footer-cta h3 {
+  color: #EEF0ED !important;
+}
+
+.site-footer .footer-cta p {
+  color: #EEF0ED !important;
+}
+
+
+
