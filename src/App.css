@@ -7,16 +7,16 @@
 :root {
   /* Main palette */
   --navy: #143030;
-  --navy-2: #305f5b;
+  --navy-2: #3e7068;
   --wine: #417069;
 
   /* Accent & CTA colors */
-  --cta: #afc5b8;
+  --cta: #a8bda8;
   --cta-hover: #b0bebe;
   --cta-light: #eef0ed;
   --cta-text: #143030;
-  --rose-gold: #afc5b8;
-  --yellow: #afc5b8;
+  --rose-gold: #a8bda8;
+  --yellow: #a8bda8;
 
   /* Surfaces & Borders */
   --bg: #fbf9f5;
@@ -26,16 +26,16 @@
   --line: #b0bebe;
 
   /* Dark cards */
-  --card-from: #305f5b;
+  --card-from: #3e7068;
   --card-to: #143030;
   --brand-deep: #143030;
 
   /* Text & Status */
   --muted: #417069;
   --accent: #417069;
-  --accent-hover: #305f5b;
-  --ok-bg: #afc5b8;
-  --ok: #305f5b;
+  --accent-hover: #3e7068;
+  --ok-bg: #a8bda8;
+  --ok: #3e7068;
   --on-dark: #eef0ed;
   --on-dark-2: #b0bebe;
   --placeholder: #417069;
@@ -783,7 +783,7 @@ button.lang-btn {
       rgba(176, 190, 190, 0.18),
       transparent 45%
     ),
-    linear-gradient(135deg, #143030 0%, #305f5b 100%);
+    linear-gradient(135deg, #204f4f 0%, #3e7068 100%);
 }
 
 .hero-content {
@@ -880,7 +880,7 @@ button.lang-btn {
   overflow: hidden;
   background:
     url("/hero-garage.jpg") center bottom / cover no-repeat,
-    linear-gradient(180deg, #0e2424 0%, #305f5b 45%, #dce6df 100%);
+    linear-gradient(180deg, #0e2424 0%, #3e7068 45%, #dce6df 100%);
 }
 
 .dash-card {
@@ -910,7 +910,7 @@ button.lang-btn {
 .live-status {
   font-size: 10px;
   font-weight: 600;
-  color: #305f5b;
+  color: #3e7068;
   background: #e3ede5;
   padding: 2px 10px;
   border-radius: 999px;
