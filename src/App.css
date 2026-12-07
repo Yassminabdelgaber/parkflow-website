@@ -178,8 +178,8 @@ a {
 
 .pill-label {
   display: inline-block;
-  background: var(--navy-2);
-  color: var(--yellow);
+  background: #dce6df;
+  color: var(--navy);
   font-size: 11px;
   font-weight: 600;
   padding: 6px 20px;
@@ -989,9 +989,9 @@ button.lang-btn {
    ========================================================================== */
 .benefits-section {
   padding: 28px 0;
-  background: var(--page);
-  border-top: 1px solid rgba(176, 190, 190, 0.45);
-  border-bottom: 1px solid rgba(176, 190, 190, 0.45);
+  background: #ffffff;
+  border-top: 1px solid #eef0ed;
+  border-bottom: 1px solid #eef0ed;
   overflow: hidden;
 }
 
@@ -1040,12 +1040,12 @@ button.lang-btn {
 .benefit-item {
   position: relative;
   flex: 0 0 clamp(255px, 27vw, 335px);
-  min-height: 150px;
+  min-height: 142px;
   padding: 20px 22px;
   border-radius: 18px;
-  background: var(--card-light);
-  border: 1px solid var(--line);
-  box-shadow: 0 8px 22px rgba(20, 48, 48, 0.06);
+  background: #ffffff;
+  border: 1px solid #eef0ed;
+  box-shadow: 0 6px 18px rgba(20, 48, 48, 0.04);
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -1059,8 +1059,8 @@ button.lang-btn {
 
 .benefit-item:hover {
   transform: translateY(-5px);
-  border-color: var(--wine);
-  box-shadow: 0 14px 30px rgba(20, 48, 48, 0.11);
+  border-color: var(--cta);
+  box-shadow: 0 12px 26px rgba(20, 48, 48, 0.08);
 }
 
 .benefit-card-top {
@@ -1077,8 +1077,8 @@ button.lang-btn {
   display: grid;
   place-items: center;
   border-radius: 11px;
-  background: var(--cta-light);
-  border: 1px solid var(--cta);
+  background: #eef0ed;
+  border: 1px solid #dce6df;
   color: var(--wine);
   flex-shrink: 0;
   transition:
@@ -1102,7 +1102,7 @@ button.lang-btn {
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--wine);
-  opacity: 0.75;
+  opacity: 0.7;
   direction: ltr;
 }
 
@@ -1139,23 +1139,23 @@ button.lang-btn {
    ========================================================================== */
 .features-dark {
   background: var(--navy);
-  color: var(--on-dark);
+  color: #ffffff;
   padding: 70px 11% 80px;
 }
 
 .features-dark .section-heading h2 {
-  color: var(--on-dark);
+  color: #ffffff;
   font-size: clamp(24px, 3.4vw, 32px);
   margin: 18px 0 14px;
 }
 
 .features-dark .section-heading p {
-  color: var(--on-dark-2);
+  color: #b0bebe;
   font-size: 12px;
 }
 
 .admin-card {
-  background: var(--card-light);
+  background: #ffffff;
   color: var(--navy);
   border-radius: 20px;
   padding: 30px;
@@ -1168,8 +1168,8 @@ button.lang-btn {
 
 .admin-tag {
   display: inline-block;
-  background: #e3ede5;
-  color: var(--navy-2);
+  background: #eef0ed;
+  color: var(--wine);
   font-size: 10px;
   font-weight: 600;
   padding: 4px 14px;
@@ -1179,6 +1179,7 @@ button.lang-btn {
 .admin-text h3 {
   font-size: 24px;
   font-weight: 700;
+  color: var(--navy);
   margin: 14px 0 12px;
 }
 
@@ -1202,6 +1203,7 @@ button.lang-btn {
   gap: 10px;
   font-size: 12px;
   font-weight: 500;
+  color: var(--navy);
 }
 
 .tick {
@@ -1218,8 +1220,8 @@ button.lang-btn {
 
 .dark-btn {
   display: inline-block;
-  background: var(--navy);
-  color: #fff;
+  background: #c5d3ca;
+  color: var(--navy);
   font-size: 12px;
   font-weight: 600;
   padding: 12px 24px;
@@ -1228,11 +1230,11 @@ button.lang-btn {
 }
 
 .dark-btn:hover {
-  background: var(--navy-2);
+  background: var(--cta);
 }
 
 .guard-mock {
-  background: var(--page);
+  background: var(--bg);
   border-radius: 16px;
   padding: 16px;
 }
@@ -1252,6 +1254,7 @@ button.lang-btn {
   display: block;
   font-size: 12px;
   line-height: 1.3;
+  color: var(--navy);
 }
 
 .guard-head small {
@@ -1268,8 +1271,8 @@ button.lang-btn {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--navy);
-  color: #fff;
+  background: #eef0ed;
+  color: var(--navy-2);
   font-weight: 700;
   font-size: 14px;
 }
@@ -1291,7 +1294,7 @@ button.lang-btn {
 }
 
 .guard-stats > div {
-  background: var(--card-light);
+  background: #ffffff;
   border-radius: 10px;
   padding: 10px 6px;
   text-align: center;
@@ -1317,7 +1320,7 @@ button.lang-btn {
 }
 
 .guard-log {
-  background: var(--card-light);
+  background: #ffffff;
   border-radius: 10px;
   padding: 10px 12px;
   margin-bottom: 8px;
@@ -1325,6 +1328,7 @@ button.lang-btn {
   justify-content: space-between;
   font-size: 10px;
   font-weight: 600;
+  color: var(--navy);
 }
 
 .guard-log small {
@@ -1395,7 +1399,7 @@ button.lang-btn {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   background: var(--navy-2);
-  border: 1px solid rgba(175, 197, 184, 0.35);
+  border: 1px solid rgba(220, 230, 223, 0.14);
   border-radius: 16px;
   padding: 18px;
   display: flex;
@@ -1436,7 +1440,7 @@ button.lang-btn {
   height: 36px;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, var(--cta-light), var(--cta));
+  background: #dce6df;
   color: var(--navy);
   border-radius: 10px;
   flex-shrink: 0;
@@ -1481,7 +1485,7 @@ button.lang-btn {
   font-size: 13px;
   font-weight: 700;
   line-height: 1.5;
-  color: var(--on-dark);
+  color: #ffffff;
 }
 
 .mini-back-title {
@@ -1495,7 +1499,7 @@ button.lang-btn {
   display: block;
   font-size: 11px;
   line-height: 1.85;
-  color: var(--on-dark-2);
+  color: #dce6df;
 }
 
 /* ==========================================================================
@@ -1504,10 +1508,10 @@ button.lang-btn {
 .growth-marquee {
   width: 100%;
   overflow: hidden;
-  padding: 18px 0 30px;
+  padding: 28px 0 42px;
   position: relative;
   direction: ltr;
-  background: var(--page);
+  background: #ffffff;
   color: var(--navy);
   -webkit-mask-image: linear-gradient(
     to right,
@@ -1547,19 +1551,19 @@ button.lang-btn {
   position: relative;
   flex: 0 0 clamp(260px, 28vw, 360px);
   min-height: 175px;
-  padding: 25px;
+  padding: 36px 24px 26px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 18px;
+  gap: 16px;
   text-align: start;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: var(--bg);
+  border: 1px solid #e5eae7;
+  border-radius: 18px;
+  background: #ffffff;
   color: var(--navy);
-  box-shadow: 0 5px 18px rgba(20, 48, 48, 0.07);
+  box-shadow: 0 6px 20px rgba(20, 48, 48, 0.05);
   transition:
     background-color 0.3s ease,
     box-shadow 0.3s ease,
@@ -1567,26 +1571,50 @@ button.lang-btn {
     border-color 0.3s ease;
 }
 
-.growth-marquee .growth-card:nth-child(even) {
+.growth-marquee .growth-card::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  inset-inline-start: 24px;
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--cta);
+  transition: width 0.32s ease;
+}
+
+.growth-marquee .growth-card-1::before {
   background: var(--cta);
 }
 
+.growth-marquee .growth-card-2::before {
+  background: var(--wine);
+}
+
+.growth-marquee .growth-card-3::before {
+  background: var(--navy);
+}
+
 .growth-marquee .growth-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 18px 35px rgba(20, 48, 48, 0.13);
-  border-color: var(--wine);
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(20, 48, 48, 0.1);
+  border-color: var(--cta);
+}
+
+.growth-marquee .growth-card:hover::before {
+  width: 48px;
 }
 
 .growth-icon {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
-  border-radius: 15px;
-  background: var(--wine);
-  color: var(--on-dark);
-  font-size: 25px;
-  box-shadow: 0 7px 16px rgba(20, 48, 48, 0.16);
+  border-radius: 13px;
+  background: #eef0ed;
+  color: var(--wine);
+  font-size: 22px;
+  box-shadow: 0 4px 12px rgba(20, 48, 48, 0.08);
 }
 
 .growth-card-content {
@@ -1596,15 +1624,15 @@ button.lang-btn {
 
 .growth-marquee .growth-card h3 {
   color: var(--navy);
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 800;
-  margin-bottom: 9px;
+  margin-bottom: 8px;
 }
 
 .growth-marquee .growth-card p {
-  color: var(--navy-2);
-  font-size: 14px;
-  line-height: 1.9;
+  color: var(--wine);
+  font-size: 13.5px;
+  line-height: 1.85;
 }
 
 .growth-card-decoration {
@@ -1614,7 +1642,7 @@ button.lang-btn {
   font-size: 42px;
   font-weight: 900;
   letter-spacing: 3px;
-  color: rgba(65, 112, 105, 0.08);
+  color: rgba(65, 112, 105, 0.05);
   pointer-events: none;
 }
 
@@ -1622,7 +1650,7 @@ button.lang-btn {
    10. WHY PARKY SECTION (.why-section)
    ========================================================================== */
 .why-section {
-  background: var(--page);
+  background: var(--bg);
   color: var(--navy);
   padding: 56px 11% 60px;
   text-align: center;
@@ -1654,13 +1682,13 @@ button.lang-btn {
   flex-direction: column;
   justify-content: flex-start;
   gap: 10px;
-  padding: 25px;
+  padding: 38px 24px 32px;
   text-align: start;
-  border-radius: 22px;
-  background: var(--bg);
+  border-radius: 18px;
+  background: #ffffff;
   color: var(--navy);
-  border: 1px solid var(--line);
-  box-shadow: 0 5px 18px rgba(20, 48, 48, 0.06);
+  border: 1px solid #e5eae7;
+  box-shadow: 0 5px 18px rgba(20, 48, 48, 0.05);
   transition:
     background-color 0.3s ease,
     box-shadow 0.3s ease,
@@ -1668,15 +1696,43 @@ button.lang-btn {
     border-color 0.3s ease;
 }
 
+.why-section .growth-card::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  inset-inline-start: 24px;
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--cta);
+  transition: width 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.2);
+}
+
+.why-section .growth-card:nth-child(1)::before {
+  background: var(--cta);
+}
+
+.why-section .growth-card:nth-child(2)::before {
+  background: var(--wine);
+}
+
+.why-section .growth-card:nth-child(3)::before {
+  background: var(--navy);
+}
+
+.why-section .growth-card:hover::before {
+  width: 56px;
+}
+
 .why-section .growth-card h3 {
-  color: var(--navy-2);
-  font-size: 19px;
+  color: var(--navy);
+  font-size: 17px;
   font-weight: 800;
 }
 
 .why-section .growth-card p {
-  color: var(--navy);
-  font-size: 14px;
+  color: var(--wine);
+  font-size: 13px;
   line-height: 1.9;
 }
 
@@ -1684,7 +1740,7 @@ button.lang-btn {
    11. START / 4 STEPS SECTION (#how)
    ========================================================================== */
 .start-section {
-  background: var(--page);
+  background: #ffffff;
   color: var(--navy);
   padding: 56px 11% 70px;
   text-align: center;
@@ -1710,13 +1766,13 @@ button.lang-btn {
 }
 
 .start-card {
-  background: var(--cta);
-  border: 1px solid var(--line);
+  background: var(--bg);
+  border: 1px solid #ebe7df;
   border-radius: 16px;
-  padding: 16px;
+  padding: 18px 16px;
   text-align: start;
   color: var(--navy);
-  box-shadow: 0 5px 18px rgba(20, 48, 48, 0.07);
+  box-shadow: 0 4px 14px rgba(20, 48, 48, 0.04);
 }
 
 .start-num {
@@ -1725,11 +1781,12 @@ button.lang-btn {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: var(--bg);
-  color: var(--navy-2);
-  font-size: 13px;
+  background: #ffffff;
+  border: 1px solid #e5eae7;
+  color: var(--wine);
+  font-size: 12px;
   font-weight: 700;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .start-card h3 {
@@ -1740,9 +1797,9 @@ button.lang-btn {
 }
 
 .start-card p {
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.9;
-  color: var(--navy);
+  color: var(--wine);
 }
 
 .start-section a,
@@ -2785,21 +2842,21 @@ button.lang-btn {
 }
 
 .fx-three {
-  --fill: var(--bg);
-  --edge: var(--line);
+  --fill: #ffffff;
+  --edge: #e5eae7;
   --ring-a: var(--wine);
   --ring-b: var(--cta);
-  --ring-base: var(--line);
-  --glow: rgba(175, 197, 184, 0.35);
+  --ring-base: #e5eae7;
+  --glow: rgba(175, 197, 184, 0.25);
 }
 
 .fx-four {
-  --fill: var(--cta);
-  --edge: var(--line);
+  --fill: var(--bg);
+  --edge: #ebe7df;
   --ring-a: var(--wine);
-  --ring-b: var(--bg);
-  --ring-base: var(--line);
-  --glow: rgba(251, 249, 245, 0.38);
+  --ring-b: var(--cta);
+  --ring-base: #ebe7df;
+  --glow: rgba(175, 197, 184, 0.28);
 }
 
 .fx-three.fx-in .fx-card {
