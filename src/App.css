@@ -3445,40 +3445,195 @@ button.lang-btn {
 
 
 
-/* =====================================
-   FINAL SECTIONS - LIGHT & DARK BALANCE
-===================================== */
+/* ==========================================
+   PARKFLOW FINAL PALETTE
+   START FROM FEATURES - KEEP FIRST SECTIONS
+========================================== */
 
-/* FAQ - Light */
-.faq-section {
+/* 1. FEATURES - DARK */
+.features-dark {
+  background: #143030;
+  color: #EEF0ED;
+}
+
+.features-dark .section-heading h2 {
+  color: #EEF0ED;
+}
+
+.features-dark .section-heading p {
+  color: #B0BEBE;
+}
+
+.features-dark .admin-card {
   background: #FBF9F5;
+  color: #143030;
+}
+
+.features-dark .guard-mock {
+  background: #EEF0ED;
+}
+
+.features-dark .mini-card {
+  border-color: #AFC5B8;
+}
+
+/* 2. GROWTH MARQUEE - LIGHT */
+.growth-marquee {
+  background: #FBF9F5;
+}
+
+.growth-marquee .growth-card {
+  background: #EEF0ED;
+  border-color: #B0BEBE;
+}
+
+.growth-marquee .growth-card-2 {
+  background: #FBF9F5;
+}
+
+.growth-marquee .growth-card-3 {
+  background: #AFC5B8;
+}
+
+.growth-marquee .growth-card h3 {
+  color: #305F5B;
+}
+
+.growth-marquee .growth-card p {
+  color: #143030;
+}
+
+.growth-marquee .growth-icon {
+  background: #417069;
+  color: #EEF0ED;
+}
+
+/* 3. WHY - LIGHT */
+.why-section {
+  background: #EEF0ED;
+  color: #143030;
+}
+
+.why-section .growth-card {
+  background: #FBF9F5;
+  border-color: #B0BEBE;
+}
+
+.why-section .growth-card h3 {
+  color: #305F5B;
+}
+
+.why-section .growth-card p {
+  color: #417069;
+}
+
+/* 4. START - LIGHT */
+.start-section {
+  background: #FBF9F5;
+  color: #143030;
+}
+
+.start-card {
+  background: #EEF0ED;
+  border: 1px solid #B0BEBE;
+  color: #143030;
+}
+
+.start-num {
+  background: #417069;
+  color: #EEF0ED;
+}
+
+.start-card h3 {
+  color: #143030;
+}
+
+.start-card p {
+  color: #417069;
+}
+
+/* 5. TECH - DARK */
+.tech-section {
+  background: #143030;
+  color: #EEF0ED;
+}
+
+.tech-section .section-heading h2 {
+  color: #EEF0ED;
+}
+
+.tech-section .section-heading p {
+  color: #B0BEBE;
+}
+
+.tech-card {
+  background: #305F5B;
+  border-color: #417069;
+}
+
+.tech-card h3 {
+  color: #AFC5B8;
+}
+
+.tech-card p {
+  color: #EEF0ED;
+}
+
+/* 6. JOIN PARTNER FORM - LIGHT */
+.join-section#join {
+  background: #FBF9F5;
+  color: #143030;
+}
+
+.join-section#join .join-card {
+  background: #EEF0ED;
+  border-color: #B0BEBE;
+}
+
+/* 7. FAQ - LIGHT */
+.faq-section {
+  background: #EEF0ED;
   color: #143030;
 }
 
 .faq-item {
-  background: #EEF0ED;
+  background: #FBF9F5;
+  color: #143030;
+  border: 1px solid #B0BEBE;
+}
+
+.faq-item summary {
   color: #143030;
 }
 
-/* Download App - Light */
+.faq-item p {
+  color: #417069;
+}
+
+/* 8. DOWNLOAD APP - LIGHT */
 .app-section {
-  background: #EEF0ED;
+  background: #FBF9F5;
   color: #143030;
 }
 
 .app-card {
-  background: #FBF9F5;
+  background: #EEF0ED;
+  border-color: #B0BEBE;
+}
+
+.app-info h3 {
   color: #143030;
 }
 
 .qr-card {
   background: #AFC5B8;
+  border-color: #B0BEBE;
   color: #143030;
 }
 
-/* Guard title - Dark teal */
+/* 9. GUARD PAGE TITLE - DARK */
 .page-head {
-  background: #417069;
+  background: #305F5B;
   color: #EEF0ED;
 }
 
@@ -3495,19 +3650,18 @@ button.lang-btn {
   color: #143030;
 }
 
-/* Guard form - Light */
-.join-section {
+/* 10. GUARD FORM - LIGHT */
+#guard + .join-section {
   background: #FBF9F5;
   color: #143030;
 }
 
-.join-section .join-card {
+#guard + .join-section .join-card {
   background: #EEF0ED;
-  color: #143030;
   border-color: #B0BEBE;
 }
 
-/* Footer - Darkest palette shade */
+/* 11. FOOTER - DARKEST COLOR */
 .site-footer {
   background: #143030;
   color: #EEF0ED;
@@ -3515,13 +3669,7 @@ button.lang-btn {
 
 .site-footer .footer-cta {
   background: #305F5B;
-  color: #EEF0ED;
-}
-
-.site-footer .footer-brand p,
-.site-footer .footer-cta p,
-.site-footer .footer-col a {
-  color: #B0BEBE;
+  border-color: #417069;
 }
 
 .site-footer .footer-cta h3,
@@ -3529,6 +3677,20 @@ button.lang-btn {
   color: #EEF0ED;
 }
 
+.site-footer .footer-brand p,
+.site-footer .footer-cta p,
+.site-footer .footer-col a,
+.site-footer .footer-col li > span:last-child,
+.site-footer .footer-bottom {
+  color: #B0BEBE;
+}
+
 .site-footer .socials a {
   background: #305F5B;
+  color: #EEF0ED;
+  border-color: #417069;
+}
+
+.site-footer .footer-col h4::after {
+  background: #AFC5B8;
 }
