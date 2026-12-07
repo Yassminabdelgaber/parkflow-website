@@ -1,84 +1,83 @@
 /* ==========================================================================
-   PARKY — "Night Garage" Design System Tokens & Typography
-   Phase 1 Foundation: Colors, Surfaces, Glassmorphism, Shadows, Type, Motion
+   PARKY — Green Design System Tokens & Typography
    ========================================================================== */
 
 :root {
-  /* ---- Core Night Garage Palette ---- */
-  --ng-midnight: #101B32;     /* Primary Midnight Navy */
-  --ng-deep-teal: #123D50;    /* Secondary Deep Teal */
-  --ng-neon-teal: #20D6C2;    /* Accent Neon Teal */
-  --ng-gold: #F2C879;         /* Accent Champagne Gold */
-  --ng-white: #F4F7FC;        /* Soft White Text */
-  --ng-muted: #9BAEC5;        /* Muted Blue Gray */
-  --ng-deep-navy: #0A1224;    /* Deepest Canvas Navy */
-  --ng-surface: #16243F;      /* Solid Elevated Card Surface */
+  /* ---- Core Palette (أخضر) ---- */
+  --ng-midnight: #143030;
+  --ng-deep-teal: #305f5b;
+  --ng-neon-teal: #afc5b8;
+  --ng-gold: #dce6df;
+  --ng-white: #f4f5f0;
+  --ng-muted: #b0bebe;
+  --ng-deep-navy: #0e2424;
+  --ng-surface: #1f4440;
 
-  /* ---- Extended Surface & Border Tokens ---- */
-  --ng-surface-elevated: #1B2C4B;
-  --ng-surface-ink: #0D172B;
-  --ng-border-subtle: rgba(155, 174, 197, 0.16);
-  --ng-border-teal: rgba(32, 214, 194, 0.34);
-  --ng-border-gold: rgba(242, 200, 121, 0.36);
+  /* ---- Surfaces & Borders ---- */
+  --ng-surface-elevated: #285450;
+  --ng-surface-ink: #0f2a2a;
+  --ng-border-subtle: rgba(176, 190, 190, 0.16);
+  --ng-border-teal: rgba(175, 197, 184, 0.34);
+  --ng-border-gold: rgba(220, 230, 223, 0.36);
 
-  /* ---- Glassmorphism Tokens ---- */
-  --ng-glass-bg: rgba(16, 27, 50, 0.68);
-  --ng-glass-bg-strong: rgba(10, 18, 36, 0.84);
+  /* ---- Glass ---- */
+  --ng-glass-bg: rgba(20, 48, 48, 0.68);
+  --ng-glass-bg-strong: rgba(14, 36, 36, 0.84);
   --ng-glass-card: linear-gradient(
     145deg,
-    rgba(22, 36, 63, 0.78) 0%,
-    rgba(16, 27, 50, 0.64) 55%,
-    rgba(18, 61, 80, 0.42) 100%
+    rgba(31, 68, 64, 0.78) 0%,
+    rgba(20, 48, 48, 0.64) 55%,
+    rgba(48, 95, 91, 0.42) 100%
   );
   --ng-glass-border: rgba(244, 247, 252, 0.12);
   --ng-glass-specular: rgba(244, 247, 252, 0.22);
   --ng-blur: 16px;
   --ng-blur-heavy: 24px;
 
-  /* ---- Gradients & Ambient Lighting ---- */
+  /* ---- Gradients ---- */
   --ng-grad-canvas: radial-gradient(
       circle at 15% 15%,
-      rgba(32, 214, 194, 0.14) 0%,
+      rgba(175, 197, 184, 0.14) 0%,
       transparent 44%
     ),
     radial-gradient(
       circle at 85% 20%,
-      rgba(242, 200, 121, 0.1) 0%,
+      rgba(220, 230, 223, 0.1) 0%,
       transparent 42%
     ),
-    linear-gradient(155deg, #0A1224 0%, #101B32 52%, #123D50 100%);
-  --ng-grad-teal: linear-gradient(135deg, #20D6C2 0%, #123D50 100%);
-  --ng-grad-cta-teal: linear-gradient(135deg, #2CE5D0 0%, #20D6C2 55%, #16A899 100%);
-  --ng-grad-gold: linear-gradient(135deg, #F6D89B 0%, #F2C879 55%, #D9A74E 100%);
+    linear-gradient(155deg, #0e2424 0%, #143030 52%, #305f5b 100%);
+  --ng-grad-teal: linear-gradient(135deg, #afc5b8 0%, #305f5b 100%);
+  --ng-grad-cta-teal: linear-gradient(135deg, #c4d6ca 0%, #afc5b8 55%, #8fae9b 100%);
+  --ng-grad-gold: linear-gradient(135deg, #eef3ee 0%, #dce6df 55%, #b0bebe 100%);
 
   /* ---- Shadows & Glows ---- */
-  --ng-shadow-sm: 0 6px 18px rgba(5, 10, 22, 0.28);
-  --ng-shadow-md: 0 14px 34px rgba(5, 10, 22, 0.42);
-  --ng-shadow-lg: 0 24px 56px rgba(4, 8, 18, 0.56);
-  --ng-glow-teal: 0 0 24px rgba(32, 214, 194, 0.28);
-  --ng-glow-gold: 0 0 22px rgba(242, 200, 121, 0.24);
+  --ng-shadow-sm: 0 6px 18px rgba(5, 16, 16, 0.28);
+  --ng-shadow-md: 0 14px 34px rgba(5, 16, 16, 0.42);
+  --ng-shadow-lg: 0 24px 56px rgba(4, 12, 12, 0.56);
+  --ng-glow-teal: 0 0 24px rgba(175, 197, 184, 0.28);
+  --ng-glow-gold: 0 0 22px rgba(220, 230, 223, 0.24);
 
-  /* ---- Semantic Status Tokens (Simulations & Telemetry) ---- */
-  --ng-status-available: #20D6C2;
-  --ng-status-available-bg: rgba(32, 214, 194, 0.14);
-  --ng-status-reserved: #F2C879;
-  --ng-status-reserved-bg: rgba(242, 200, 121, 0.16);
-  --ng-status-occupied: #F47070;
+  /* ---- Status ---- */
+  --ng-status-available: #afc5b8;
+  --ng-status-available-bg: rgba(175, 197, 184, 0.14);
+  --ng-status-reserved: #dce6df;
+  --ng-status-reserved-bg: rgba(220, 230, 223, 0.16);
+  --ng-status-occupied: #f47070;
   --ng-status-occupied-bg: rgba(244, 112, 112, 0.15);
 
-  /* ---- Typography Scale & Font Families ---- */
+  /* ---- Typography ---- */
   --font-ar: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif;
   --font-en-display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --font-en-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-logo: "Montserrat", "Space Grotesk", "IBM Plex Sans Arabic", sans-serif;
 
-  /* ---- Radii & Layout ---- */
+  /* ---- Radii ---- */
   --ng-radius-sm: 10px;
   --ng-radius-md: 16px;
   --ng-radius-lg: 22px;
   --ng-radius-pill: 999px;
 
-  /* ---- Motion Timing & Easing ---- */
+  /* ---- Motion ---- */
   --ng-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --ng-ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
   --ng-ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -87,7 +86,6 @@
   --ng-dur-slow: 680ms;
 }
 
-/* ---- Bilingual Typography Binding (RTL Arabic vs LTR English) ---- */
 .website[dir="rtl"] {
   font-family: var(--font-ar);
 }
