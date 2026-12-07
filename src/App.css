@@ -4263,3 +4263,169 @@ button.lang-btn {
   background: #FBF9F5 !important;
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   PARKFLOW - LIGHT FIGMA SECTIONS
+   3 SECTIONS COLOR UPDATE
+========================================== */
+
+/* PALETTE:
+   #EEF0ED - Light background
+   #FBF9F5 - Cream cards
+   #AFC5B8 - Mint cards
+   #B0BEBE - Borders
+   #417069 - Secondary text
+   #305F5B - Headings
+   #143030 - Main text
+*/
+
+/* ==========================================
+   1. GROWTH / MOVING CARDS SECTION
+========================================== */
+
+.growth-marquee {
+  background: #EEF0ED !important;
+  background-image: none !important;
+  color: #143030 !important;
+}
+
+.growth-marquee .growth-card {
+  background: #FBF9F5 !important;
+  color: #143030 !important;
+  border: 1px solid #B0BEBE !important;
+  box-shadow: 0 5px 18px rgba(20, 48, 48, 0.07) !important;
+}
+
+.growth-marquee .growth-card:nth-child(even) {
+  background: #AFC5B8 !important;
+}
+
+.growth-marquee .growth-card h3,
+.growth-marquee .growth-card h4 {
+  color: #143030 !important;
+  -webkit-text-fill-color: #143030 !important;
+}
+
+.growth-marquee .growth-card p {
+  color: #305F5B !important;
+  -webkit-text-fill-color: #305F5B !important;
+}
+
+/* ==========================================
+   2. WHY SECTION
+========================================== */
+
+.why-section {
+  background: #EEF0ED !important;
+  background-image: none !important;
+  color: #143030 !important;
+}
+
+.why-section h2,
+.why-section h3 {
+  color: #143030 !important;
+  -webkit-text-fill-color: #143030 !important;
+  opacity: 1 !important;
+}
+
+.why-section p {
+  color: #417069 !important;
+  -webkit-text-fill-color: #417069 !important;
+  opacity: 1 !important;
+}
+
+/* Cards */
+.why-section .why-card,
+.why-section .growth-card,
+.why-section .benefit-card {
+  background: #FBF9F5 !important;
+  color: #143030 !important;
+  border: 1px solid #B0BEBE !important;
+  box-shadow: 0 5px 18px rgba(20, 48, 48, 0.06) !important;
+}
+
+.why-section .why-card h3,
+.why-section .growth-card h3,
+.why-section .benefit-card h3 {
+  color: #305F5B !important;
+  -webkit-text-fill-color: #305F5B !important;
+}
+
+.why-section .why-card p,
+.why-section .growth-card p,
+.why-section .benefit-card p {
+  color: #143030 !important;
+  -webkit-text-fill-color: #143030 !important;
+}
+
+/* ==========================================
+   3. START / PARTNERSHIP STEPS SECTION
+========================================== */
+
+.start-section {
+  background: #EEF0ED !important;
+  background-image: none !important;
+  color: #143030 !important;
+}
+
+.start-section h2,
+.start-section h3 {
+  color: #143030 !important;
+  -webkit-text-fill-color: #143030 !important;
+  opacity: 1 !important;
+}
+
+.start-section p {
+  color: #417069 !important;
+  -webkit-text-fill-color: #417069 !important;
+  opacity: 1 !important;
+}
+
+/* Step cards */
+.start-section .start-card {
+  background: #AFC5B8 !important;
+  color: #143030 !important;
+  border: 1px solid #B0BEBE !important;
+  box-shadow: 0 5px 18px rgba(20, 48, 48, 0.07) !important;
+}
+
+.start-section .start-card h3,
+.start-section .start-card p {
+  color: #143030 !important;
+  -webkit-text-fill-color: #143030 !important;
+  opacity: 1 !important;
+}
+
+/* Step numbers */
+.start-section .start-card .start-num {
+  background: #FBF9F5 !important;
+  color: #305F5B !important;
+  -webkit-text-fill-color: #305F5B !important;
+}
+
+/* ==========================================
+   KEEP HOVER EFFECTS
+========================================== */
+
+.growth-marquee .growth-card,
+.why-section .why-card,
+.why-section .growth-card,
+.start-section .start-card {
+  transition: background-color 0.3s ease,
+              box-shadow 0.3s ease,
+              transform 0.3s ease !important;
+}
+
