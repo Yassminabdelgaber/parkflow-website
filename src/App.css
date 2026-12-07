@@ -1,42 +1,43 @@
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap");
 
+
 :root {
-  /* الأخضر البترولي: من الأغمق للأفتح */
+  /* Main palette */
   --navy: #143030;
-  --navy-2: #305f5b;
+  --navy-2: #305F5B;
   --wine: #417069;
 
-  /* ألوان الأزرار والسيج */
-  --cta: #9db5a3;
-  --cta-hover: #8aa492;
-  --cta-light: #dce6df;
+  /* Accent colors */
+  --cta: #AFC5B8;
+  --cta-hover: #B0BEBE;
+  --cta-light: #EEF0ED;
   --cta-text: #143030;
-  --rose-gold: #afc5b8;
-  --yellow: #afc5b8;
+  --rose-gold: #AFC5B8;
+  --yellow: #AFC5B8;
 
-  /* الخلفيات */
-  --bg: #fbf9f5;
-  --page: #fbf9f5;
-  --card-light: #fffefb;
-  --soft: #eef0ed;
-  --line: #dde5e0;
+  /* Backgrounds */
+  --bg: #FBF9F5;
+  --page: #EEF0ED;
+  --card-light: #FBF9F5;
+  --soft: #B0BEBE;
+  --line: #B0BEBE;
 
-  /* كروت داكنة */
-  --card-from: #305f5b;
-  --card-to: #1f4440;
+  /* Dark cards */
+  --card-from: #305F5B;
+  --card-to: #143030;
   --brand-deep: #143030;
 
-  /* النصوص */
-  --muted: #6d7771;
+  /* Text */
+  --muted: #417069;
   --accent: #417069;
-  --accent-hover: #305f5b;
-  --ok-bg: #e3ede5;
-  --ok: #56866b;
-  --on-dark: #f4f5f0;
-  --on-dark-2: #b0bebe;
-  --placeholder: #9ba7a1;
-  --body-text: #354541;
+  --accent-hover: #305F5B;
+  --ok-bg: #AFC5B8;
+  --ok: #305F5B;
+  --on-dark: #EEF0ED;
+  --on-dark-2: #B0BEBE;
+  --placeholder: #417069;
+  --body-text: #143030;
 }
 
 *,
