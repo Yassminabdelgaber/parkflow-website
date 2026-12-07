@@ -211,7 +211,8 @@ function BenefitIcon({ index }) {
   }
 }
 
-const barColors = ["#2f6fe8", "#ffb400", "#0b1a5c"];
+// const barColors = ["#2f6fe8", "#ffb400", "#0b1a5c"];
+const barColors = ["#417069", "#305F5B", "#AFC5B8"];
 const spots = [false, true, false, false, false, true, false, false]; // true = مشغول
 
 const joinFields = [
