@@ -4429,3 +4429,37 @@ button.lang-btn {
               transform 0.3s ease !important;
 }
 
+
+
+
+
+
+
+
+
+
+
+
+/* Match bottom CTA with Navbar CTA */
+
+.start-section a,
+.start-section button {
+  background: #AFC5B8 !important;
+  background-image: none !important;
+  color: #143030 !important;
+  -webkit-text-fill-color: #143030 !important;
+  border: 1px solid #AFC5B8 !important;
+  box-shadow: 0 5px 15px rgba(20, 48, 48, 0.12) !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  text-shadow: none !important;
+}
+
+.start-section a:hover,
+.start-section button:hover {
+  background: #B0BEBE !important;
+  color: #143030 !important;
+  -webkit-text-fill-color: #143030 !important;
+}
+
