@@ -3432,3 +3432,103 @@ button.lang-btn {
     -webkit-mask-image: none;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =====================================
+   FINAL SECTIONS - LIGHT & DARK BALANCE
+===================================== */
+
+/* FAQ - Light */
+.faq-section {
+  background: #FBF9F5;
+  color: #143030;
+}
+
+.faq-item {
+  background: #EEF0ED;
+  color: #143030;
+}
+
+/* Download App - Light */
+.app-section {
+  background: #EEF0ED;
+  color: #143030;
+}
+
+.app-card {
+  background: #FBF9F5;
+  color: #143030;
+}
+
+.qr-card {
+  background: #AFC5B8;
+  color: #143030;
+}
+
+/* Guard title - Dark teal */
+.page-head {
+  background: #417069;
+  color: #EEF0ED;
+}
+
+.page-head h2 {
+  color: #EEF0ED;
+}
+
+.page-head .crumbs em {
+  color: #AFC5B8;
+}
+
+.page-head .head-pill {
+  background: #AFC5B8;
+  color: #143030;
+}
+
+/* Guard form - Light */
+.join-section {
+  background: #FBF9F5;
+  color: #143030;
+}
+
+.join-section .join-card {
+  background: #EEF0ED;
+  color: #143030;
+  border-color: #B0BEBE;
+}
+
+/* Footer - Darkest palette shade */
+.site-footer {
+  background: #143030;
+  color: #EEF0ED;
+}
+
+.site-footer .footer-cta {
+  background: #305F5B;
+  color: #EEF0ED;
+}
+
+.site-footer .footer-brand p,
+.site-footer .footer-cta p,
+.site-footer .footer-col a {
+  color: #B0BEBE;
+}
+
+.site-footer .footer-cta h3,
+.site-footer .footer-col h4 {
+  color: #EEF0ED;
+}
+
+.site-footer .socials a {
+  background: #305F5B;
+}
