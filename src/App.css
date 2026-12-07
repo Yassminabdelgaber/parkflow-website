@@ -3924,3 +3924,105 @@ button.lang-btn {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   GUARD FORM - FIX TEXT CONTRAST
+   ONLY GUARD SECTION
+========================================== */
+
+/* Section background */
+.page-head#guard + .join-section {
+  background: #FBF9F5 !important;
+  color: #143030 !important;
+}
+
+/* Right side heading */
+.page-head#guard + .join-section .join-text h2 {
+  color: #143030 !important;
+  -webkit-text-fill-color: #143030 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Right side description */
+.page-head#guard + .join-section .join-text p,
+.page-head#guard + .join-section .join-text small {
+  color: #417069 !important;
+  -webkit-text-fill-color: #417069 !important;
+  opacity: 1 !important;
+}
+
+/* Form card */
+.page-head#guard + .join-section .join-card {
+  background: #EEF0ED !important;
+  color: #143030 !important;
+  border: 1px solid #B0BEBE;
+}
+
+/* Form title */
+.page-head#guard + .join-section .join-card h3 {
+  color: #143030 !important;
+}
+
+/* Form subtitle */
+.page-head#guard + .join-section .join-sub {
+  color: #417069 !important;
+  -webkit-text-fill-color: #417069 !important;
+}
+
+/* Field labels */
+.page-head#guard + .join-section .field span {
+  color: #143030 !important;
+}
+
+/* Input fields */
+.page-head#guard + .join-section .field input,
+.page-head#guard + .join-section .field select {
+  background: #FBF9F5 !important;
+  color: #143030 !important;
+  -webkit-text-fill-color: #143030 !important;
+  border: 1px solid #B0BEBE !important;
+}
+
+/* Placeholder */
+.page-head#guard + .join-section .field input::placeholder {
+  color: #417069 !important;
+  -webkit-text-fill-color: #417069 !important;
+  opacity: 1 !important;
+}
+
+/* Select options */
+.page-head#guard + .join-section .field select option {
+  background: #FBF9F5;
+  color: #143030;
+}
+
+/* Focus */
+.page-head#guard + .join-section .field input:focus,
+.page-head#guard + .join-section .field select:focus {
+  border-color: #417069 !important;
+  outline: 2px solid #AFC5B8;
+}
+
+/* Submit button */
+.page-head#guard + .join-section .join-submit {
+  background: #AFC5B8 !important;
+  color: #143030 !important;
+}
+
+/* Footer note */
+.page-head#guard + .join-section .join-foot {
+  color: #417069 !important;
+}
+
