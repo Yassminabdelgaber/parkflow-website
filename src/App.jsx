@@ -4,7 +4,7 @@ import content from "./content";
 import Home from "./Home";
 import LegalPage from "./LegalPage";
 import "./App.css";
-import "./CardFx.css"; // أنميشن الكروت (لازم يجي بعد App.css)
+// import "./CardFx.css"; // أنميشن الكروت (لازم يجي بعد App.css)
 
 // ===== عناصر ثابتة (مش بتتغير مع اللغة) =====
 const navIds = ["home", "about", "features", "services", "how", "contact"];
