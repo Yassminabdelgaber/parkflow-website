@@ -4026,3 +4026,96 @@ button.lang-btn {
   color: #417069 !important;
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   DOWNLOAD APP - LIGHT SECTION
+========================================== */
+
+.app-section {
+  background: #FBF9F5 !important;
+  color: #143030 !important;
+}
+
+.app-section h2,
+.app-section h3,
+.app-section .app-info h3 {
+  color: #143030 !important;
+}
+
+.app-section p,
+.app-section li,
+.app-section .app-note {
+  color: #417069 !important;
+}
+
+.app-section .app-card {
+  background: #FFFFFF !important;
+  border-color: #EEF0ED !important;
+  color: #143030 !important;
+}
+
+.app-section .qr-card {
+  background: #EEF0ED !important;
+  border-color: #B0BEBE !important;
+  color: #143030 !important;
+}
+
+.app-section .qr-card h3,
+.app-section .qr-card p,
+.app-section .qr-card small {
+  color: #143030 !important;
+}
+
+.app-section .app-tick {
+  color: #417069 !important;
+}
+
+/* Download buttons */
+.app-section .app-buttons a {
+  background: #EEF0ED !important;
+  color: #143030 !important;
+  border-color: #B0BEBE !important;
+}
+
+/* ==========================================
+   GUARD PAGE HEADER - DARKEST COLOR
+========================================== */
+
+.page-head#guard {
+  background: #143030 !important;
+  color: #EEF0ED !important;
+}
+
+.page-head#guard h1,
+.page-head#guard h2 {
+  color: #EEF0ED !important;
+}
+
+.page-head#guard p {
+  color: #B0BEBE !important;
+}
+
+.page-head#guard .crumbs {
+  color: #B0BEBE !important;
+}
+
+.page-head#guard .head-pill {
+  background: #AFC5B8 !important;
+  color: #143030 !important;
+  border-color: #AFC5B8 !important;
+}
