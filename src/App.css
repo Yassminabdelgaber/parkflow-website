@@ -3731,3 +3731,116 @@ body,
     -webkit-mask-image: none;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============ GREEN THEME OVERRIDE ============ */
+.hero {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(176, 190, 190, 0.18), transparent 45%),
+    linear-gradient(135deg, #143030 0%, #305f5b 100%);
+}
+
+.features-dark,
+.tech-section,
+.site-footer {
+  background: linear-gradient(160deg, #143030 0%, #1d403c 60%, #305f5b 100%);
+}
+
+.hero-visual {
+  background:
+    url("/hero-garage.jpg") center bottom / cover no-repeat,
+    linear-gradient(180deg, #0e2424 0%, #305f5b 45%, #dce6df 100%);
+}
+
+.nav-button,
+.primary-btn,
+.join-submit,
+.guard-qr,
+.head-pill {
+  background: linear-gradient(135deg, #dce6df 0%, #b0bebe 55%, #afc5b8 100%);
+  color: #143030;
+}
+
+.nav-button:hover,
+.primary-btn:hover,
+.join-submit:hover,
+.guard-qr:hover {
+  background: linear-gradient(135deg, #b0bebe 0%, #9baeaa 100%);
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(176, 190, 190, 0.55); }
+  70% { box-shadow: 0 0 0 14px rgba(176, 190, 190, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(176, 190, 190, 0); }
+}
+
+/* الكروت الغامقة (fx) */
+.fx-grid .fx-card,
+.fx-grid .fx-card:hover {
+  --fill: linear-gradient(160deg, #305f5b 0%, #1f4440 70%, #143030 100%);
+}
+.fx-grid .fx-card {
+  background: linear-gradient(160deg, #305f5b 0%, #1f4440 70%, #143030 100%);
+  border-color: rgba(220, 230, 223, 0.16);
+}
+.fx-grid .fx-card:hover {
+  background:
+    linear-gradient(160deg, #305f5b 0%, #1f4440 70%, #143030 100%) padding-box,
+    conic-gradient(from var(--a), rgba(220, 230, 223, 0.12) 0 50%, #afc5b8 82%, #fff 94%, rgba(220, 230, 223, 0.12) 100%) border-box;
+}
+.fx-grid .fx-card .start-num {
+  background: linear-gradient(135deg, #dce6df, #b0bebe);
+  color: #143030;
+}
+
+/* تفاصيل صغيرة */
+.dash-stats strong,
+.guard-stats strong.blue,
+.guard-stats strong.brown,
+.qr-link,
+.app-tick { color: #417069; }
+
+.tick { background: #417069; }
+
+.admin-tag,
+.legal-block .num,
+.guard-badge,
+.live-status,
+.join-done { background: #e3ede5; color: #305f5b; }
+
+.dash-spots i { background: #e3ede5; }
+.dash-spots i.busy { background: #c9d6cd; }
+
+.footer-cta p,
+.footer-brand p,
+.footer-bottom,
+.help-card p,
+.mini-desc,
+.features-dark .section-heading p,
+.tech-section .section-heading p { color: #b0bebe; }
+
+.hero-content > p { color: #dce6df; }
+.nav-links a.active::after,
+.nav-links a.active { border-color: #afc5b8; background-color: transparent; }
+.nav-links a.active::after { background: #afc5b8; }
+
+.growth-card:hover,
+.step-card:hover,
+.join-card:hover,
+.app-card:hover { border-color: rgba(65, 112, 105, 0.3); }
