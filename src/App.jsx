@@ -1,316 +1,288 @@
-import { useEffect, useState } from "react";
-import { BrowserRouter, Link, Outlet, Route, Routes, useLocation } from "react-router-dom";
-import content from "./content";
-import Home from "./Home";
-import LegalPage from "./LegalPage";
+
+import {
+  Menu, Globe, Download, MapPin, QrCode,
+  CalendarCheck, Bell, Users, ChartNoAxesColumn,
+  CheckCircle2, ArrowLeft, CreditCard, ShieldCheck
+} from "lucide-react";
+
+import { motion } from "framer-motion";
 import "./App.css";
-// import "./CardFx.css"; // أنميشن الكروت (لازم يجي بعد App.css)
 
-// ===== عناصر ثابتة (مش بتتغير مع اللغة) =====
-const navIds = ["home", "about", "features", "services", "how", "contact"];
-const quickHrefs = ["/#home", "/#about", "/#features", "/#how", "/#faq"];
-const serviceHrefs = ["/#services", "/#services", "/#features", "/#guard", "/#features"];
-// سياسة الخصوصية والشروط لسه مفيش ليهم صفحات، فبترجع للرئيسية
-const legalPaths = ["/", "/", "/cookies"];
-
-const contactItems = [
-  { icon: "📞", key: "phone", text: "+20 100 123 4567", href: "tel:+201001234567", ltr: true },
-  { icon: "✉️", key: "email", text: "partners@parky.app", href: "mailto:partners@parky.app", ltr: true },
-  { icon: "📍", key: "address", href: "https://maps.google.com/?q=Abbas+El+Akkad+Nasr+City+Cairo" },
-  { icon: "🕒", key: "hours" },
+const features = [
+  {
+    icon: CalendarCheck,
+    title: "حجز مسبق ودفع إلكتروني",
+    desc: "احجز لعملائك مسبقًا مع إمكانية الدفع الإلكتروني بسهولة."
+  },
+  {
+    icon: QrCode,
+    title: "دخول سريع عبر QR",
+    desc: "رمز دخول ذكي يسهّل عملية استقبال العملاء وتنظيم دخولهم."
+  },
+  {
+    icon: MapPin,
+    title: "أماكن انتظار منظمة",
+    desc: "اعرض الأماكن المتاحة ونظّم حركة السيارات داخل الجراج."
+  },
+  {
+    icon: ChartNoAxesColumn,
+    title: "تقارير وتحليلات",
+    desc: "تابع أداء جراجك وإيراداتك من خلال تقارير واضحة."
+  },
+  {
+    icon: Bell,
+    title: "إشعارات فورية",
+    desc: "استقبل التحديثات والتنبيهات المهمة في نفس اللحظة."
+  },
+  {
+    icon: Users,
+    title: "صلاحيات الفريق",
+    desc: "حدد دور كل فرد في فريقك وتحكم في صلاحياته بسهولة."
+  }
 ];
 
-const socials = [
-  { label: "Instagram", text: "IG", href: "https://instagram.com/" },
-  { label: "Facebook", text: "f", href: "https://facebook.com/" },
-  { label: "X", text: "X", href: "https://x.com/" },
-  { label: "LinkedIn", text: "in", href: "https://linkedin.com/" },
+const benefits = [
+  {
+    title: "الوصول إلى عملاء أكثر",
+    desc: "زد فرص ظهور جراجك أمام العملاء الباحثين عن أماكن انتظار."
+  },
+  {
+    title: "تحكم في جراجك",
+    desc: "تابع الأماكن والحجوزات وكل تفاصيل التشغيل اليومي."
+  },
+  {
+    title: "تنظيم إدارة جراجك",
+    desc: "استفد من نظام ذكي يساعدك على إدارة جراجك بسهولة."
+  }
 ];
 
-
-// اللوجو: كلمة Parky + أيقونة مربع فيه حرف P
-function Logo({ light }) {
+function Navbar() {
   return (
-    <Link to="/" className={light ? "logo logo-light" : "logo"} aria-label="Parky">
-      <span className="logo-word">Parky</span>
-      <svg className="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
-        <g transform="rotate(-7 32 32)">
-          <rect className="box" x="9" y="9" width="46" height="46" rx="13" />
-          <path className="arc" d="M24 9H42C49.5 9 55 14.5 55 22" />
-        </g>
-        <path
-          className="p"
-          fillRule="evenodd"
-          transform="translate(22.5 17.5) skewX(-9) scale(0.78)"
-          d="M0 0H13C20.5 0 25 4.2 25 10.2S20.5 20.4 13 20.4H7.2V30H0Z M7.2 6V14.4H12.2C15.4 14.4 17.8 12.8 17.8 10.2S15.4 6 12.2 6Z"
-        />
-      </svg>
-    </Link>
+    <nav className="navbar">
+      <div className="nav-container">
+        <a href="#home" className="logo">
+          <span>Parky</span>
+          <span className="logo-icon">P</span>
+        </a>
+
+        <div className="nav-links">
+          <a className="active" href="#home">الرئيسية</a>
+          <a href="#features">مميزات باركي</a>
+          <a href="#why">لماذا باركي</a>
+          <a href="#features">كيف تعمل</a>
+          <a href="#contact">تواصل معنا</a>
+        </div>
+
+        <div className="nav-actions">
+          <button className="language-btn">
+            <Globe size={14} /> EN
+          </button>
+          <a href="#features" className="download-link">
+            <Download size={14} /> تحميل التطبيق
+          </a>
+          <button className="join-btn">كن شريكنا معنا</button>
+          <button className="mobile-menu" aria-label="فتح القائمة">
+            <Menu />
+          </button>
+        </div>
+      </div>
+    </nav>
   );
 }
 
-
-function getInitialLang() {
-  try {
-    const saved = localStorage.getItem("parky-lang");
-    if (saved === "ar" || saved === "en") return saved;
-  } catch {
-    /* ignore */
-  }
-  return "ar";
-}
-
-// عند تغيير الصفحة: ينزل للسكشن لو في #، أو يرجع لأعلى الصفحة
-function ScrollManager() {
-  const { pathname, hash } = useLocation();
-  useEffect(() => {
-    if (hash) {
-      const el = document.getElementById(hash.slice(1));
-      if (el) {
-        const timer = setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 60);
-        return () => clearTimeout(timer);
-      }
-    }
-    window.scrollTo(0, 0);
-  }, [pathname, hash]);
-  return null;
-}
-
-// أنميشن الكروت: بيلاقي الجريدات لوحده (من غير ما يعتمد على أسماء الكلاسات)
-function CardFx({ lang }) {
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    const sections = document.querySelectorAll(
-      ".why-section, .growth-section, .start-section"
-    );
-    const grids = [];
-    sections.forEach((s) => {
-      const g = s.querySelector('[class*="-grid"]');
-      if (!g || g.children.length < 3) return;
-      g.classList.add("fx-grid", g.children.length === 3 ? "fx-three" : "fx-four");
-      [...g.children].forEach((c, i) => {
-        c.classList.add("fx-card");
-        c.style.setProperty("--i", i);
-      });
-      grids.push(g);
-    });
-
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("fx-in");
-            io.unobserve(e.target);
-          }
-        }),
-      { threshold: 0.1 }
-    );
-    grids.forEach((g) => !g.classList.contains("fx-in") && io.observe(g));
-    return () => io.disconnect();
-  }, [pathname, lang]);
-
-  // الميلان والإضاءة (للماوس بس)
-  useEffect(() => {
-    const sel = ".fx-card";
-    const onMove = (e) => {
-      if (e.pointerType !== "mouse") return;
-      const c = e.target.closest?.(sel);
-      if (!c) return;
-      const r = c.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width;
-      const y = (e.clientY - r.top) / r.height;
-      c.style.setProperty("--mx", `${x * 100}%`);
-      c.style.setProperty("--my", `${y * 100}%`);
-      c.style.setProperty("--ry", `${(x - 0.5) * 12}deg`);
-      c.style.setProperty("--rx", `${(0.5 - y) * 12}deg`);
-    };
-    const onOut = (e) => {
-      const c = e.target.closest?.(sel);
-      if (c && !c.contains(e.relatedTarget)) {
-        c.style.setProperty("--rx", "0deg");
-        c.style.setProperty("--ry", "0deg");
-      }
-    };
-    document.addEventListener("pointermove", onMove);
-    document.addEventListener("pointerout", onOut);
-    return () => {
-      document.removeEventListener("pointermove", onMove);
-      document.removeEventListener("pointerout", onOut);
-    };
-  }, []);
-
-  return null;
-}
-
-function Layout() {
-  const [lang, setLang] = useState(getInitialLang);
-  const [active, setActive] = useState("home");
-  const [menuOpen, setMenuOpen] = useState(false);
-  const { pathname } = useLocation();
-  const activeId = pathname === "/" ? active : "";
-  const t = content[lang];
-  const dir = lang === "ar" ? "rtl" : "ltr";
-
-  const toggleLang = () => setLang((l) => (l === "ar" ? "en" : "ar"));
-
-  // اللغة والاتجاه وعنوان الصفحة
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = dir;
-    document.title = t.pageTitle;
-    try {
-      localStorage.setItem("parky-lang", lang);
-    } catch {
-      /* ignore */
-    }
-  }, [lang, dir, t.pageTitle]);
-
-  // تمييز الرابط الحالي في الـ navbar أثناء السكرول (في الصفحة الرئيسية بس)
-  useEffect(() => {
-    if (pathname !== "/") return undefined;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => e.isIntersecting && setActive(e.target.id));
-      },
-      { rootMargin: "-40% 0px -55% 0px" }
-    );
-    navIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
-  }, [pathname]);
-
+function Hero() {
   return (
-    <div className="website" dir={dir}>
-      {/* Navbar */}
-      <nav className="navbar">
-        <Logo />
+    <section className="hero" id="home">
+      <div className="hero-container">
 
-        <button
-          type="button"
-          className="menu-btn"
-          aria-label="Menu"
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((o) => !o)}
+        <motion.div
+          className="hero-visual"
+          initial={{ opacity: 0, x: -40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
         >
-          {menuOpen ? "✕" : "☰"}
-        </button>
-
-        {/* في الموبايل بيتفتح ويتقفل بالزرار اللي فوق */}
-        <div
-          className={menuOpen ? "nav-panel open" : "nav-panel"}
-          onClick={(e) => e.target.closest("a") && setMenuOpen(false)}
-        >
-          <div className="nav-links">
-            {navIds.map((id, i) => (
-              <Link key={id} to={`/#${id}`} className={activeId === id ? "active" : ""}>
-                {t.nav[i]}
-              </Link>
-            ))}
-          </div>
-
-          <div className="nav-actions">
-            <button type="button" className="lang-btn" onClick={toggleLang} aria-label={t.langLabel}>
-              {t.langBtn} 🌐
-            </button>
-            <Link to="/#app" className="outline-btn">{t.navDownload}</Link>
-            <Link to="/#join" className="nav-button">{t.navPartner}</Link>
-          </div>
-        </div>
-      </nav>
-
-      {/* محتوى الصفحة الحالية */}
-      <Outlet context={{ lang, t }} />
-
-      {/* أنميشن الكروت */}
-      <CardFx lang={lang} />
-
-      {/* Footer */}
-      <footer className="site-footer" id="contact">
-        <div className="footer-cta">
-          <div>
-            <h3>{t.footer.ctaTitle}</h3>
-            <p>{t.footer.ctaText}</p>
-          </div>
-          <Link to="/#join" className="nav-button">{t.footer.ctaBtn}</Link>
-        </div>
-
-        <div className="footer-grid">
-          <div className="footer-brand">
-            <Logo light />
-            <p>{t.footer.brand}</p>
-            <div className="socials">
-              {socials.map((x) => (
-                <a key={x.label} href={x.href} target="_blank" rel="noreferrer" aria-label={x.label}>
-                  {x.text}
-                </a>
-              ))}
+          <div className="visual-dashboard">
+            <span>نظرة عامة على الجراج</span>
+            <div className="dashboard-stats">
+              <div><strong>24</strong><small>مكان متاح</small></div>
+              <div><strong>18</strong><small>حجز اليوم</small></div>
+              <div><strong>75%</strong><small>نسبة الإشغال</small></div>
             </div>
           </div>
 
-          <div className="footer-col">
-            <h4>{t.footer.quickTitle}</h4>
-            <ul>
-              {t.footer.quick.map((label, i) => (
-                <li key={label}><Link to={quickHrefs[i]}>{label}</Link></li>
-              ))}
-            </ul>
+          <div className="cars-visual">
+            <span className="car car-one">🚘</span>
+            <span className="car car-two">🚙</span>
+            <span className="car car-three">🚗</span>
+            <span className="parking-pin">P</span>
           </div>
 
-          <div className="footer-col">
-            <h4>{t.footer.servicesTitle}</h4>
-            <ul>
-              {t.footer.services.map((label, i) => (
-                <li key={label}><Link to={serviceHrefs[i]}>{label}</Link></li>
-              ))}
-            </ul>
+          <div className="visual-caption">
+            المكان والحجوزات والتحويل عبر QR في عرض واحد.
           </div>
+        </motion.div>
 
-          <div className="footer-col">
-            <h4>{t.footer.contactTitle}</h4>
-            <ul className="contact-list">
-              {contactItems.map((c) => {
-                const text = c.text || t.footer[c.key];
-                return (
-                  <li key={c.key}>
-                    <span className="contact-icon">{c.icon}</span>
-                    {c.href ? (
-                      <a href={c.href} dir={c.ltr ? "ltr" : undefined}>{text}</a>
-                    ) : (
-                      <span>{text}</span>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
+        <motion.div
+          className="hero-content"
+          initial={{ opacity: 0, x: 40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+        >
+          <span className="hero-label">إدارة ذكية لجراجك</span>
+          <div className="hero-line"></div>
+
+          <h1>حوّل جراجك إلى مشروع أكثر ذكاءً</h1>
+
+          <p>
+            انضم إلى باركي، وحوّل جراجك لواجهة ذكية توفر لعملائك
+            تجربة حجز سلسة وتوفر لك مكانًا منظمًا في لوحة واحدة.
+          </p>
+
+          <div className="hero-buttons">
+            <a href="#features" className="primary-btn">
+              طلب الانضمام
+            </a>
+            <a href="#why" className="outline-btn">
+              شاهد كيف تعمل
+            </a>
           </div>
+        </motion.div>
+
+      </div>
+    </section>
+  );
+}
+
+function DashboardCard() {
+  return (
+    <div className="dashboard-card">
+      <div className="dashboard-info">
+        <span className="small-tag">جديد: إدارة حسابات الجراج</span>
+        <h3>أنشئ حسابات حراسك وتحكم فيها بنفسك</h3>
+        <p>
+          امنح فريق العمل صلاحيات مختلفة وتحكم في إدارة الجراج
+          ومتابعة الحجوزات بسهولة من خلال لوحة تحكم واحدة.
+        </p>
+
+        <ul>
+          <li><CheckCircle2 /> أنشئ حسابات لحراس الجراج وحدد صلاحياتهم.</li>
+          <li><CheckCircle2 /> سجل دخول QR لتسهيل دخول العملاء.</li>
+          <li><CheckCircle2 /> تابع الحجوزات وحالة الأماكن المتاحة لحظيًا.</li>
+          <li><CheckCircle2 /> تحكم في فريق عملك بكل سهولة.</li>
+        </ul>
+
+        <button className="dashboard-action">
+          ابدأ تشغيل جراجك وإضافة حراسك
+        </button>
+      </div>
+
+      <div className="account-preview">
+        <div className="account-header">
+          <span>أحمد محمود</span>
+          <ShieldCheck size={18} />
         </div>
-
-        <div className="footer-bottom">
-          <span>{t.footer.copyright}</span>
-          <div className="legal">
-            {t.footer.legal.map((l, i) => (
-              <Link key={l} to={legalPaths[i]}>{l}</Link>
-            ))}
-          </div>
+        <div className="account-stats">
+          <div><strong>24</strong><small>إجمالي الأماكن</small></div>
+          <div><strong>18</strong><small>حجز اليوم</small></div>
+          <div><strong>75%</strong><small>نسبة الإشغال</small></div>
         </div>
-      </footer>
+        <div className="account-row">
+          <span>دخول: 4821</span><span>09:45</span>
+        </div>
+        <div className="account-row">
+          <span>خروج: 3170</span><span>10:15</span>
+        </div>
+        <button className="qr-action"><QrCode size={16}/> مسح رمز QR</button>
+      </div>
     </div>
   );
 }
 
-export default function App() {
+function Features() {
   return (
-    <BrowserRouter>
-      <ScrollManager />
-      <Routes>
-        <Route element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path=":slug" element={<LegalPage />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <section className="features-section" id="features">
+      <div className="section-heading">
+        <span className="section-label">مميزات باركي</span>
+        <h2>كل ما تحتاجه لإدارة جراجك في تطبيق واحد</h2>
+        <p>حسابات الإدارة والحجوزات والدفع والتقارير في لوحة واحدة.</p>
+      </div>
+
+      <div className="features-container">
+        <motion.div
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <DashboardCard />
+        </motion.div>
+
+        <div className="features-grid">
+          {features.map((feature, index) => {
+            const Icon = feature.icon;
+            return (
+              <motion.div
+                className="feature-card"
+                key={feature.title}
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: index * 0.08 }}
+                whileHover={{ y: -6 }}
+              >
+                <div className="feature-icon">
+                  <Icon size={21} />
+                </div>
+                <h3>{feature.title}</h3>
+                <p>{feature.desc}</p>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 }
+
+function WhyParky() {
+  return (
+    <section className="why-section" id="why">
+      <div className="section-heading">
+        <h2>لماذا يختار أصحاب الجراجات باركي؟</h2>
+        <p>تطوير ذكي يساعدك على تحقيق أفضل نتائج لجراجك.</p>
+      </div>
+
+      <div className="benefits-grid">
+        {benefits.map((item, index) => (
+          <motion.div
+            className="benefit-card"
+            key={item.title}
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: index * 0.12 }}
+          >
+            <span className="benefit-line"></span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function App() {
+  return (
+    <div dir="rtl">
+      <Navbar />
+      <main>
+        <Hero />
+        <Features />
+        <WhyParky />
+      </main>
+    </div>
+  );
+}
+
+export default App;
